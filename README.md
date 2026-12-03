@@ -17,7 +17,7 @@ Dự án Chatbot Tư vấn Pháp luật Việt Nam sử dụng kiến trúc **Mu
 2. Chạy các lệnh sau trong thư mục dự án:
 
 ```bash
-git remote add origin https://github.com/dlhchu98-sketch/phapluat-agent.git
+git remote add origin https://github.com/dlhchu98-sketch/pl.git
 git branch -M main
 git push -u origin main
 ```
