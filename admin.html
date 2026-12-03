@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Quản Trị Viên — LuậtSư AI Agent Admin Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <!-- ADMIN LOGIN GATE MODAL -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-card" style="max-width:440px">
+      <span class="pill pill-gold" style="margin-bottom:10px">🛡️ XÁC THỰC QUẢN TRỊ VIÊN</span>
+      <h2 style="color:#fff; font-size:1.4rem; margin-bottom:6px">Đăng Nhập Cổng Quản Trị</h2>
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:18px">
+        Khu vực dành riêng cho Quản trị hệ thống &amp; Luật sư kiểm duyệt tri thức AI Agent.
+      </p>
+      <div class="form-group">
+        <label>Tài khoản Quản trị</label>
+        <input type="text" id="loginUser" class="input-field" value="admin" />
+      </div>
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <input type="password" id="loginPass" class="input-field" value="admin123" />
+      </div>
+      <div id="loginError" style="color:#fda4af; font-size:0.82rem; margin-bottom:10px; display:none">Sai tài khoản hoặc mật khẩu! (Demo: admin / admin123)</div>
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <button class="btn btn-primary" style="width:100%" onclick="handleAdminLogin()">🔓 Đăng nhập Quản trị</button>
+        <button class="btn btn-gold" style="width:100%" onclick="quickDemoLogin()">⚡ Đăng nhập nhanh (Chế độ Demo Thuyết Trình)</button>
+        <a href="index.html" class="btn btn-ghost" style="width:100%">← Quay lại Trang Thuyết Trình</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT LAW DOCUMENT MODAL -->
+  <div class="modal-backdrop hidden" id="docModal">
+    <div class="modal-card" style="max-width:680px">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px">
+        <h3 id="docModalTitle" style="color:#fff; font-size:1.25rem">Thêm Điều Luật Mới Vào Kho RAG</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeDocModal()">✕</button>
+      </div>
+      <input type="hidden" id="docEditId" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Lĩnh vực pháp luật</label>
+          <select id="docDomain" class="input-field"></select>
+        </div>
+        <div class="form-group">
+          <label>Số hiệu văn bản (VD: 45/2019/QH14)</label>
+          <input type="text" id="docNumber" class="input-field" placeholder="VD: 168/2024/NĐ-CP" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Tên Bộ luật / Nghị định</label>
+          <input type="text" id="docLawName" class="input-field" placeholder="VD: Bộ luật Lao động 2019" />
+        </div>
+        <div class="form-group">
+          <label>Điều khoản (VD: Điều 36 &amp; 41)</label>
+          <input type="text" id="docArticle" class="input-field" placeholder="VD: Điều 15" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Tiêu đề ngắn</label>
+          <input type="text" id="docTitle" class="input-field" placeholder="Tiêu đề quy định pháp luật" />
+        </div>
+        <div class="form-group">
+          <label>Ngày hiệu lực</label>
+          <input type="text" id="docDate" class="input-field" placeholder="VD: 01/01/2025" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Từ khóa tìm kiếm (phân cách bởi dấu phẩy)</label>
+        <input type="text" id="docKeywords" class="input-field" placeholder="VD: hợp đồng, bồi thường, đặt cọc, phạt" />
+      </div>
+      <div class="form-group">
+        <label>Tóm tắt ngắn gọn (Agent dùng để trả lời nhanh)</label>
+        <textarea id="docSummary" rows="2" class="input-field"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Nội dung chi tiết điều luật</label>
+        <textarea id="docContent" rows="5" class="input-field"></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px">
+        <button class="btn btn-ghost" onclick="closeDocModal()">Hủy</button>
+        <button class="btn btn-primary" onclick="saveDocForm()">💾 Lưu &amp; Đồng bộ sang Chatbot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>LuậtSư AI Agent</span>
+        <span class="pill pill-gold" style="margin-left:6px">Quản Trị Viên</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">📊 Trang Thuyết Trình</a>
+        <a href="app.html" class="btn btn-outline btn-sm">💬 Mở Cổng Người Dùng</a>
+        <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2-COLUMN ADMIN WORKSPACE -->
+  <div class="app-shell">
+    <!-- ADMIN SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section-title">Điều hướng Quản trị</div>
+      <button class="admin-nav-btn active" onclick="switchPanel('dashboard', this)">📊 Tổng quan hệ thống</button>
+      <button class="admin-nav-btn" onclick="switchPanel('kb', this)">📚 Kho Văn Bản Luật (RAG)</button>
+      <button class="admin-nav-btn" onclick="switchPanel('agent', this)">🤖 Cấu hình AI Agent</button>
+      <button class="admin-nav-btn" onclick="switchPanel('logs', this)">💬 Nhật ký &amp; Kiểm duyệt <span id="flagBadge" class="pill pill-neg" style="margin-left:auto">0</span></button>
+      <button class="admin-nav-btn" onclick="switchPanel('users', this)">👥 Người dùng &amp; Phân quyền</button>
+
+      <div class="card" style="padding:14px; margin-top:auto">
+        <div class="sidebar-section-title" style="margin-bottom:6px">Đồng bộ dữ liệu</div>
+        <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px">Mọi thay đổi về Kho luật &amp; Cấu hình Agent được áp dụng ngay lập tức cho Cổng Người Dùng.</p>
+        <button class="btn btn-ghost btn-sm" style="width:100%" onclick="resetDemoData()">↺ Khôi phục dữ liệu mẫu</button>
+      </div>
+    </aside>
+
+    <!-- ADMIN MAIN PANELS -->
+    <main class="admin-main">
+      <!-- PANEL 1: DASHBOARD -->
+      <section class="admin-panel active" id="panel-dashboard">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:22px">
+          <div>
+            <h1 style="font-size:1.65rem; color:#fff">📊 Tổng Quan Vận Hành AI Agent</h1>
+            <p style="font-size:0.88rem; color:var(--muted)">Theo dõi lưu lượng hỏi đáp pháp lý, độ chính xác trích dẫn và trạng thái Kho Tri Thức theo thời gian thực.</p>
+          </div>
+          <a href="app.html" class="btn btn-primary btn-sm">💬 Thử hỏi bên Cổng Người Dùng →</a>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng lượt hỏi đáp</div>
+            <div class="kpi-value" id="kpiTotalQueries">0</div>
+            <div class="kpi-sub">↑ Đồng bộ thực từ User Portal</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Độ tin cậy trung bình</div>
+            <div class="kpi-value" id="kpiAvgConf">0%</div>
+            <div class="kpi-sub">✓ Grounded Citation RAG</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Điều luật đang kích hoạt</div>
+            <div class="kpi-value" id="kpiActiveDocs">0</div>
+            <div class="kpi-sub">8 lĩnh vực pháp luật VN</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Câu trả lời cần duyệt</div>
+            <div class="kpi-value" id="kpiFlagged" style="color:var(--neg)">0</div>
+            <div class="kpi-sub" style="color:var(--gold)">Human-in-the-loop Queue</div>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="card" style="padding:20px">
+            <h3 style="color:#fff; font-size:1.05rem; margin-bottom:14px">🕒 Hoạt Động Hỏi Đáp Gần Nhất</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Người dùng</th>
+                    <th>Câu hỏi pháp lý</th>
+                    <th>Tin cậy</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="recentLogsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="padding:20px">
+            <h3 style="color:#fff; font-size:1.05rem; margin-bottom:14px">📈 Phân Bố Truy Vấn Theo Lĩnh Vực</h3>
+            <div class="bar-chart" id="domainStatsChart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: KNOWLEDGE BASE CRUD -->
+      <section class="admin-panel" id="panel-kb">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px">
+          <div>
+            <h1 style="font-size:1.65rem; color:#fff">📚 Quản Lý Kho Văn Bản Luật (RAG Knowledge Base)</h1>
+            <p style="font-size:0.88rem; color:var(--muted)">Thêm, chỉnh sửa hoặc tạm ẩn điều luật. AI Agent ở Cổng Người Dùng sẽ tra cứu ngay dữ liệu này.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openDocModal()">+ Thêm điều luật mới</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px">
+          <input type="text" id="kbSearch" class="input-field" style="max-width:360px" placeholder="Tìm theo tên luật, số hiệu, từ khóa..." oninput="renderKBTable()" />
+          <select id="kbDomainFilter" class="input-field" style="max-width:220px" onchange="renderKBTable()"></select>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Lĩnh vực</th>
+                  <th>Văn bản &amp; Điều khoản</th>
+                  <th>Tiêu đề quy định</th>
+                  <th>Hiệu lực</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="kbTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: AGENT CONFIG -->
+      <section class="admin-panel" id="panel-agent">
+        <div style="margin-bottom:20px">
+          <h1 style="font-size:1.65rem; color:#fff">🤖 Cấu Hình AI Agent &amp; Công Cụ (Tools)</h1>
+          <p style="font-size:0.88rem; color:var(--muted)">Điều chỉnh hành vi suy luận ReAct, ngưỡng truy xuất Hybrid RAG và tùy chọn kết nối Gemini API.</p>
+        </div>
+
+        <div class="card" style="padding:24px; max-width:860px">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Tên hiển thị AI Agent</label>
+              <input type="text" id="cfgAgentName" class="input-field" />
+            </div>
+            <div class="form-group">
+              <label>Chế độ vận hành Mô hình</label>
+              <select id="cfgModelMode" class="input-field">
+                <option value="builtin">Built-in Legal RAG Agent (Chạy độc lập 100%)</option>
+                <option value="gemini">Hybrid RAG + Gemini API (Cần API Key)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Gemini API Key (Tùy chọn — lưu cục bộ trình duyệt)</label>
+              <input type="password" id="cfgGeminiKey" class="input-field" placeholder="AIzaSy..." />
+            </div>
+            <div class="form-group">
+              <label>Gemini Model</label>
+              <input type="text" id="cfgGeminiModel" class="input-field" placeholder="gemini-2.5-flash" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Top-K văn bản truy xuất RAG (1–5)</label>
+              <input type="number" id="cfgTopK" min="1" max="5" class="input-field" />
+            </div>
+            <div class="form-group">
+              <label>Temperature sinh ngôn ngữ (0.0 – 1.0)</label>
+              <input type="number" id="cfgTemp" min="0" max="1" step="0.1" class="input-field" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>System Prompt cốt lõi của LuậtSư AI Agent</label>
+            <textarea id="cfgPrompt" rows="4" class="input-field"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Bật / Tắt Công Cụ AI Agent (Tool Calling)</label>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-top:6px">
+              <label style="display:flex; gap:8px; align-items:center; background:#050811; padding:10px 12px; border-radius:10px; border:1px solid var(--border)">
+                <input type="checkbox" id="toolSearch" /> <span>🔍 search_legal_db()</span>
+              </label>
+              <label style="display:flex; gap:8px; align-items:center; background:#050811; padding:10px 12px; border-radius:10px; border:1px solid var(--border)">
+                <input type="checkbox" id="toolVerify" /> <span>✅ verify_citation_status()</span>
+              </label>
+              <label style="display:flex; gap:8px; align-items:center; background:#050811; padding:10px 12px; border-radius:10px; border:1px solid var(--border)">
+                <input type="checkbox" id="toolPlanner" /> <span>🧭 action_planner()</span>
+              </label>
+              <label style="display:flex; gap:8px; align-items:center; background:#050811; padding:10px 12px; border-radius:10px; border:1px solid var(--border)">
+                <input type="checkbox" id="toolStrict" /> <span>🔒 Strict Citation Mode</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; margin-top:14px">
+            <button class="btn btn-primary" onclick="saveAgentConfig()">💾 Lưu Cấu Hình Agent</button>
+            <span id="cfgSavedMsg" style="color:var(--pos); font-size:0.86rem; display:none">✓ Đã lưu &amp; áp dụng ngay cho Cổng Người Dùng!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: AUDIT LOGS & FLAGGED REVIEW -->
+      <section class="admin-panel" id="panel-logs">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px">
+          <div>
+            <h1 style="font-size:1.65rem; color:#fff">💬 Nhật Ký Hội Thoại &amp; Kiểm Duyệt (Audit Logs)</h1>
+            <p style="font-size:0.88rem; color:var(--muted)">Kiểm tra toàn bộ câu hỏi người dùng đã gửi và xử lý các câu trả lời bị gắn cờ cần luật sư xác minh.</p>
+          </div>
+          <div style="display:flex; gap:10px">
+            <button class="btn btn-ghost btn-sm" id="toggleFlagFilterBtn" onclick="toggleFlagOnly()">🚩 Chỉ xem câu bị gắn cờ</button>
+            <button class="btn btn-outline btn-sm" onclick="exportLogsCSV()">⬇ Xuất Audit CSV</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã Log</th>
+                  <th>Thời gian</th>
+                  <th>Người dùng</th>
+                  <th>Câu hỏi &amp; Trích dẫn</th>
+                  <th>Tin cậy</th>
+                  <th>Trạng thái</th>
+                  <th>Kiểm duyệt</th>
+                </tr>
+              </thead>
+              <tbody id="auditLogsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 5: USERS & RBAC -->
+      <section class="admin-panel" id="panel-users">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px">
+          <div>
+            <h1 style="font-size:1.65rem; color:#fff">👥 Quản Lý Người Dùng &amp; Phân Quyền (RBAC)</h1>
+            <p style="font-size:0.88rem; color:var(--muted)">Phân tách quyền hạn giữa Người dùng phổ thông, Luật sư kiểm duyệt và Quản trị viên hệ thống.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="addDemoUser()">+ Thêm tài khoản mới</button>
+        </div>
+
+        <div class="card" style="padding:16px">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Họ tên</th>
+                  <th>Email</th>
+                  <th>Vai trò (Role)</th>
+                  <th>Số lượt hỏi</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/legal-db.js"></script>
+  <script src="js/agent-engine.js"></script>
+  <script>
+    let flagOnlyMode = false;
+
+    // LOGIN GATE
+    function checkSession() {
+      if (sessionStorage.getItem('luatsu_admin_auth') === '1') {
+        document.getElementById('loginModal').classList.add('hidden');
+      }
+    }
+
+    function handleAdminLogin() {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+      if (u === 'admin' && p === 'admin123') {
+        sessionStorage.setItem('luatsu_admin_auth', '1');
+        document.getElementById('loginModal').classList.add('hidden');
+        refreshAllAdmin();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    }
+
+    function quickDemoLogin() {
+      sessionStorage.setItem('luatsu_admin_auth', '1');
+      document.getElementById('loginModal').classList.add('hidden');
+      refreshAllAdmin();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem('luatsu_admin_auth');
+      document.getElementById('loginModal').classList.remove('hidden');
+    }
+
+    // NAVIGATION
+    function switchPanel(name, btn) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+      refreshAllAdmin();
+    }
+
+    // REFRESH ALL VIEWS
+    function refreshAllAdmin() {
+      renderDashboard();
+      renderKBTable();
+      loadAgentConfigForm();
+      renderAuditLogs();
+      renderUsersTable();
+    }
+
+    // 1. DASHBOARD
+    function renderDashboard() {
+      const logs = LegalStore.getLogs();
+      const docs = LegalStore.getDocs();
+      const activeDocs = docs.filter(d => d.status === 'active').length;
+      const flaggedPending = logs.filter(l => l.flagged && !l.resolved).length;
+      const avgConf = logs.length
+        ? Math.round(logs.reduce((acc, l) => acc + (Number(l.confidence) || 90), 0) / logs.length)
+        : 0;
+
+      document.getElementById('kpiTotalQueries').textContent = logs.length;
+      document.getElementById('kpiAvgConf').textContent = avgConf + '%';
+      document.getElementById('kpiActiveDocs').textContent = activeDocs + ' / ' + docs.length;
+      document.getElementById('kpiFlagged').textContent = flaggedPending;
+      document.getElementById('flagBadge').textContent = flaggedPending;
+
+      // Recent logs
+      document.getElementById('recentLogsBody').innerHTML = logs.slice(0, 6).map(l => `
+        <tr>
+          <td style="white-space:nowrap; color:var(--muted)">${l.timestamp}</td>
+          <td>${LegalAgentEngine.escapeHtml(l.user)}</td>
+          <td>${LegalAgentEngine.escapeHtml(l.query)}</td>
+          <td><strong>${l.confidence}%</strong></td>
+          <td>${l.flagged && !l.resolved ? '<span class="pill pill-neg">🚩 Cần duyệt</span>' : '<span class="pill pill-pos">✓ Hợp lệ</span>'}</td>
+        </tr>
+      `).join('');
+
+      // Domain distribution chart
+      const counts = {};
+      for (const l of logs) {
+        const d = l.domain || 'all';
+        counts[d] = (counts[d] || 0) + 1;
+      }
+      const total = Math.max(1, logs.length);
+      const rows = LEGAL_DOMAINS.filter(d => d.id !== 'all').map(d => {
+        const c = counts[d.id] || 0;
+        const pct = Math.round((c / total) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-meta"><span>${d.icon} ${d.name}</span><strong>${c} câu (${pct}%)</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(pct, c ? 12 : 0)}%"></div></div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('domainStatsChart').innerHTML = rows;
+    }
+
+    // 2. KNOWLEDGE BASE CRUD
+    function populateDomainSelects() {
+      const filterSel = document.getElementById('kbDomainFilter');
+      filterSel.innerHTML = LEGAL_DOMAINS.map(d => `<option value="${d.id}">${d.icon} ${d.name}</option>`).join('');
+
+      const modalSel = document.getElementById('docDomain');
+      modalSel.innerHTML = LEGAL_DOMAINS.filter(d => d.id !== 'all').map(d => `<option value="${d.id}">${d.icon} ${d.name}</option>`).join('');
+    }
+
+    function renderKBTable() {
+      const q = LegalAgentEngine.normalize(document.getElementById('kbSearch').value);
+      const dom = document.getElementById('kbDomainFilter').value || 'all';
+      const docs = LegalStore.getDocs().filter(d => {
+        if (dom !== 'all' && d.domain !== dom) return false;
+        if (!q) return true;
+        return LegalAgentEngine.normalize(d.lawName + ' ' + d.article + ' ' + d.title + ' ' + (d.keywords || []).join(' ')).includes(q);
+      });
+
+      document.getElementById('kbTableBody').innerHTML = docs.map(d => {
+        const info = LegalStore.getDomainInfo(d.domain);
+        return `
+          <tr>
+            <td><strong>${d.id}</strong></td>
+            <td>${info.icon} ${info.name}</td>
+            <td><strong style="color:var(--accent)">${LegalAgentEngine.escapeHtml(d.lawName)}</strong><br><span style="font-size:0.78rem; color:var(--muted)">${LegalAgentEngine.escapeHtml(d.article)} (${LegalAgentEngine.escapeHtml(d.docNumber)})</span></td>
+            <td>${LegalAgentEngine.escapeHtml(d.title)}</td>
+            <td>${d.effectiveDate}</td>
+            <td>${d.status === 'active' ? '<span class="pill pill-pos">Đang bật</span>' : '<span class="pill pill-neg">Tạm ẩn</span>'}</td>
+            <td style="white-space:nowrap">
+              <button class="btn btn-ghost btn-sm" onclick="openDocModal('${d.id}')">Sửa</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleDocStatus('${d.id}')">${d.status === 'active' ? 'Ẩn' : 'Bật'}</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteDoc('${d.id}')">Xóa</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openDocModal(docId = null) {
+      const modal = document.getElementById('docModal');
+      if (docId) {
+        const d = LegalStore.getDocs().find(x => x.id === docId);
+        if (!d) return;
+        document.getElementById('docModalTitle').textContent = 'Chỉnh Sửa Điều Luật: ' + d.id;
+        document.getElementById('docEditId').value = d.id;
+        document.getElementById('docDomain').value = d.domain;
+        document.getElementById('docNumber').value = d.docNumber;
+        document.getElementById('docLawName').value = d.lawName;
+        document.getElementById('docArticle').value = d.article;
+        document.getElementById('docTitle').value = d.title;
+        document.getElementById('docDate').value = d.effectiveDate;
+        document.getElementById('docKeywords').value = (d.keywords || []).join(', ');
+        document.getElementById('docSummary').value = d.summary;
+        document.getElementById('docContent').value = d.content;
+      } else {
+        document.getElementById('docModalTitle').textContent = 'Thêm Điều Luật Mới Vào Kho RAG';
+        document.getElementById('docEditId').value = '';
+        document.getElementById('docDomain').value = 'laodong';
+        document.getElementById('docNumber').value = '';
+        document.getElementById('docLawName').value = '';
+        document.getElementById('docArticle').value = '';
+        document.getElementById('docTitle').value = '';
+        document.getElementById('docDate').value = '01/01/2025';
+        document.getElementById('docKeywords').value = '';
+        document.getElementById('docSummary').value = '';
+        document.getElementById('docContent').value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeDocModal() {
+      document.getElementById('docModal').classList.add('hidden');
+    }
+
+    function saveDocForm() {
+      const docs = LegalStore.getDocs();
+      const editId = document.getElementById('docEditId').value;
+      const lawName = document.getElementById('docLawName').value.trim();
+      const title = document.getElementById('docTitle').value.trim();
+      if (!lawName || !title) {
+        alert('Vui lòng nhập Tên Bộ luật và Tiêu đề quy định!');
+        return;
+      }
+
+      const payload = {
+        id: editId || ('CUSTOM-' + Math.floor(100 + Math.random() * 900)),
+        domain: document.getElementById('docDomain').value,
+        lawName,
+        docNumber: document.getElementById('docNumber').value.trim() || 'Văn bản cập nhật',
+        article: document.getElementById('docArticle').value.trim() || 'Điều mới',
+        title,
+        effectiveDate: document.getElementById('docDate').value.trim() || '2025',
+        status: 'active',
+        keywords: document.getElementById('docKeywords').value.split(',').map(s => s.trim()).filter(Boolean),
+        summary: document.getElementById('docSummary').value.trim() || title,
+        content: document.getElementById('docContent').value.trim() || title,
+        actionSteps: ['Đối chiếu văn bản gốc tại Cổng thông tin Quốc gia về Văn bản Pháp luật (vbpl.vn).']
+      };
+
+      if (editId) {
+        const idx = docs.findIndex(d => d.id === editId);
+        if (idx >= 0) docs[idx] = { ...docs[idx], ...payload };
+      } else {
+        docs.unshift(payload);
+      }
+
+      LegalStore.saveDocs(docs);
+      closeDocModal();
+      refreshAllAdmin();
+    }
+
+    function toggleDocStatus(id) {
+      const docs = LegalStore.getDocs();
+      const target = docs.find(d => d.id === id);
+      if (target) {
+        target.status = target.status === 'active' ? 'inactive' : 'active';
+        LegalStore.saveDocs(docs);
+        refreshAllAdmin();
+      }
+    }
+
+    function deleteDoc(id) {
+      if (!confirm('Xác nhận xóa điều luật ' + id + ' khỏi Kho RAG?')) return;
+      const docs = LegalStore.getDocs().filter(d => d.id !== id);
+      LegalStore.saveDocs(docs);
+      refreshAllAdmin();
+    }
+
+    // 3. AGENT CONFIG
+    function loadAgentConfigForm() {
+      const cfg = LegalStore.getConfig();
+      document.getElementById('cfgAgentName').value = cfg.agentName || '';
+      document.getElementById('cfgModelMode').value = cfg.modelMode || 'builtin';
+      document.getElementById('cfgGeminiKey').value = cfg.geminiApiKey || '';
+      document.getElementById('cfgGeminiModel').value = cfg.geminiModel || 'gemini-2.5-flash';
+      document.getElementById('cfgTopK').value = cfg.topK || 3;
+      document.getElementById('cfgTemp').value = cfg.temperature ?? 0.2;
+      document.getElementById('cfgPrompt').value = cfg.systemPrompt || '';
+      document.getElementById('toolSearch').checked = cfg.tools?.search_legal_db !== false;
+      document.getElementById('toolVerify').checked = cfg.tools?.verify_citation !== false;
+      document.getElementById('toolPlanner').checked = cfg.tools?.action_planner !== false;
+      document.getElementById('toolStrict').checked = cfg.strictCitationMode !== false;
+    }
+
+    function saveAgentConfig() {
+      const cfg = {
+        ...LegalStore.getConfig(),
+        agentName: document.getElementById('cfgAgentName').value.trim(),
+        modelMode: document.getElementById('cfgModelMode').value,
+        geminiApiKey: document.getElementById('cfgGeminiKey').value.trim(),
+        geminiModel: document.getElementById('cfgGeminiModel').value.trim() || 'gemini-2.5-flash',
+        topK: Number(document.getElementById('cfgTopK').value) || 3,
+        temperature: Number(document.getElementById('cfgTemp').value) || 0.2,
+        systemPrompt: document.getElementById('cfgPrompt').value.trim(),
+        strictCitationMode: document.getElementById('toolStrict').checked,
+        tools: {
+          search_legal_db: document.getElementById('toolSearch').checked,
+          verify_citation: document.getElementById('toolVerify').checked,
+          action_planner: document.getElementById('toolPlanner').checked,
+          guardrails_audit: true
+        }
+      };
+      LegalStore.saveConfig(cfg);
+      const msg = document.getElementById('cfgSavedMsg');
+      msg.style.display = 'inline';
+      setTimeout(() => (msg.style.display = 'none'), 3500);
+    }
+
+    // 4. AUDIT LOGS
+    function toggleFlagOnly() {
+      flagOnlyMode = !flagOnlyMode;
+      const btn = document.getElementById('toggleFlagFilterBtn');
+      btn.className = flagOnlyMode ? 'btn btn-danger btn-sm' : 'btn btn-ghost btn-sm';
+      btn.textContent = flagOnlyMode ? '🚩 Đang lọc câu bị gắn cờ (Bấm để xem tất cả)' : '🚩 Chỉ xem câu bị gắn cờ';
+      renderAuditLogs();
+    }
+
+    function renderAuditLogs() {
+      let logs = LegalStore.getLogs();
+      if (flagOnlyMode) logs = logs.filter(l => l.flagged);
+
+      document.getElementById('auditLogsBody').innerHTML = logs.map(l => `
+        <tr>
+          <td><strong>${l.id}</strong></td>
+          <td style="white-space:nowrap; color:var(--muted)">${l.timestamp}</td>
+          <td>${LegalAgentEngine.escapeHtml(l.user)}</td>
+          <td>
+            <div style="color:#fff; font-weight:500">${LegalAgentEngine.escapeHtml(l.query)}</div>
+            <div style="font-size:0.78rem; color:var(--accent); margin-top:3px">📜 ${LegalAgentEngine.escapeHtml((l.citations || []).join(' • '))}</div>
+            ${l.flagReason ? `<div style="font-size:0.78rem; color:#fda4af; margin-top:3px">🚩 Ghi chú báo lỗi: ${LegalAgentEngine.escapeHtml(l.flagReason)}</div>` : ''}
+          </td>
+          <td><strong>${l.confidence}%</strong></td>
+          <td>
+            ${l.flagged && !l.resolved
+              ? '<span class="pill pill-neg">🚩 Chờ luật sư duyệt</span>'
+              : '<span class="pill pill-pos">✓ Đã duyệt</span>'}
+          </td>
+          <td>
+            ${l.flagged && !l.resolved
+              ? `<button class="btn btn-outline btn-sm" onclick="resolveFlag('${l.id}')">✓ Đánh dấu đã xử lý</button>`
+              : '<span style="font-size:0.78rem; color:var(--muted)">—</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function resolveFlag(id) {
+      const logs = LegalStore.getLogs();
+      const target = logs.find(l => l.id === id);
+      if (target) {
+        target.resolved = true;
+        LegalStore.saveLogs(logs);
+        refreshAllAdmin();
+      }
+    }
+
+    function exportLogsCSV() {
+      const logs = LegalStore.getLogs();
+      const header = 'LogID,ThoiGian,NguoiDung,LinhVuc,CauHoi,TrichDan,TinCay,BiGanCo\n';
+      const rows = logs.map(l =>
+        `"${l.id}","${l.timestamp}","${l.user}","${l.domain}","${(l.query || '').replace(/"/g, '""')}","${(l.citations || []).join('; ')}",${l.confidence}%,${l.flagged ? 'Co' : 'Khong'}`
+      ).join('\n');
+      const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nhat_ky_kiem_duyet_luatsu_agent.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // 5. USERS & RBAC
+    function renderUsersTable() {
+      const users = LegalStore.getUsers();
+      document.getElementById('usersTableBody').innerHTML = users.map(u => `
+        <tr>
+          <td><strong>${u.id}</strong></td>
+          <td style="color:#fff; font-weight:600">${LegalAgentEngine.escapeHtml(u.name)}</td>
+          <td style="color:var(--muted)">${LegalAgentEngine.escapeHtml(u.email)}</td>
+          <td>
+            <select class="input-field" style="padding:5px 8px; font-size:0.8rem" onchange="changeUserRole('${u.id}', this.value)">
+              <option value="Người dùng" ${u.role === 'Người dùng' ? 'selected' : ''}>Người dùng</option>
+              <option value="Luật sư kiểm duyệt" ${u.role === 'Luật sư kiểm duyệt' ? 'selected' : ''}>Luật sư kiểm duyệt</option>
+              <option value="Quản trị viên" ${u.role === 'Quản trị viên' ? 'selected' : ''}>Quản trị viên</option>
+            </select>
+          </td>
+          <td>${u.queries}</td>
+          <td>${u.status === 'active' ? '<span class="pill pill-pos">Hoạt động</span>' : '<span class="pill pill-neg">Đã khóa</span>'}</td>
+          <td>
+            <button class="btn btn-ghost btn-sm" onclick="toggleUserLock('${u.id}')">${u.status === 'active' ? 'Khóa' : 'Mở khóa'}</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function changeUserRole(id, newRole) {
+      const users = LegalStore.getUsers();
+      const target = users.find(u => u.id === id);
+      if (target) {
+        target.role = newRole;
+        LegalStore.saveUsers(users);
+      }
+    }
+
+    function toggleUserLock(id) {
+      const users = LegalStore.getUsers();
+      const target = users.find(u => u.id === id);
+      if (target) {
+        target.status = target.status === 'active' ? 'locked' : 'active';
+        LegalStore.saveUsers(users);
+        renderUsersTable();
+      }
+    }
+
+    function addDemoUser() {
+      const name = prompt('Nhập họ tên tài khoản mới:', 'Nguyễn Văn An');
+      if (!name) return;
+      const email = prompt('Nhập email:', 'nguyenvanan@gmail.com') || 'user@luatsu-agent.vn';
+      const users = LegalStore.getUsers();
+      users.push({
+        id: 'USR-00' + (users.length + 1),
+        name,
+        email,
+        role: 'Người dùng',
+        queries: 0,
+        status: 'active',
+        lastActive: 'Vừa tạo'
+      });
+      LegalStore.saveUsers(users);
+      renderUsersTable();
+    }
+
+    function resetDemoData() {
+      if (!confirm('Khôi phục toàn bộ Kho văn bản luật, Cấu hình Agent và Nhật ký về mặc định?')) return;
+      LegalStore.resetAll();
+      refreshAllAdmin();
+    }
+
+    populateDomainSelects();
+    checkSession();
+    refreshAllAdmin();
+  </script>
+</body>
+</html>
