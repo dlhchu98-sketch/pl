@@ -3,20 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cổng Người Dùng — LuậtSư AI Agent Chatbot Pháp Luật</title>
+  <title>LuậtSư AI — Trợ Lý Hỏi Đáp Pháp Luật Việt Nam</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div class="bg-orb bg-orb-1"></div>
   <div class="bg-orb bg-orb-2"></div>
 
+  <!-- MODAL XEM NGUYÊN VĂN ĐIỀU LUẬT (CHỈ MỞ KHI NGƯỜI DÙNG CHỦ ĐỘNG BẤM VÀO NGUỒN) -->
+  <div class="modal-backdrop hidden" id="lawModal" onclick="if(event.target===this) closeLawModal()">
+    <div class="modal-card" style="max-width:620px">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px">
+        <span class="pill pill-pos">📜 Văn bản pháp luật tham chiếu</span>
+        <button class="btn btn-ghost btn-sm" onclick="closeLawModal()">✕ Đóng</button>
+      </div>
+      <h3 id="lawModalTitle" style="color:#fff; font-size:1.2rem; margin-bottom:4px"></h3>
+      <div id="lawModalMeta" style="font-size:0.8rem; color:var(--gold); margin-bottom:12px"></div>
+      <div id="lawModalContent" style="font-size:0.9rem; color:#cbd5e1; white-space:pre-line; line-height:1.65"></div>
+    </div>
+  </div>
+
   <!-- TOP NAVBAR -->
   <header class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="brand">
         <span class="brand-dot"></span>
-        <span>LuậtSư AI Agent</span>
-        <span class="pill pill-neu" style="margin-left:6px">Cổng Người Dùng</span>
+        <span>LuậtSư AI</span>
       </a>
       <div class="nav-actions">
         <a href="index.html" class="btn btn-ghost btn-sm">📊 Trang Thuyết Trình</a>
@@ -26,87 +38,63 @@
     </div>
   </header>
 
-  <!-- 3-COLUMN USER WORKSPACE -->
-  <div class="app-shell with-drawer">
+  <!-- CHATGPT-STYLE 2-COLUMN WORKSPACE -->
+  <div class="chatgpt-shell">
     <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
-      <button class="btn btn-primary" style="width:100%" onclick="startNewChat()">+ Cuộc trò chuyện mới</button>
+      <button class="btn btn-primary" style="width:100%" onclick="startNewChat()">+ Đoạn chat mới</button>
 
-      <div>
-        <div class="sidebar-section-title">Lịch sử hội thoại</div>
-        <div class="chat-history-list" id="chatHistoryList"></div>
+      <div style="flex:1; overflow-y:auto">
+        <div class="sidebar-section-title">Lịch sử trò chuyện</div>
+        <div class="chat-history-list" id="chatHistoryList" style="max-height:none"></div>
       </div>
 
-      <div>
-        <div class="sidebar-section-title">Lọc lĩnh vực pháp luật</div>
-        <div class="domain-filter-list" id="domainFilterList"></div>
-      </div>
-
-      <div class="card" style="padding:14px; margin-top:auto">
-        <div class="sidebar-section-title" style="margin-bottom:6px">Trạng thái AI Agent</div>
-        <div style="font-size:0.82rem; color:#cbd5e1; display:flex; flex-direction:column; gap:5px">
-          <div>🤖 <strong id="agentModeLabel">Built-in Legal RAG</strong></div>
-          <div>📚 Kho luật đang bật: <strong id="activeDocsCount" style="color:var(--accent)">0</strong> điều</div>
-          <div>✅ Strict Citation: <strong id="strictModeLabel" style="color:var(--pos)">BẬT</strong></div>
-        </div>
-        <a href="admin.html" style="display:inline-block; margin-top:10px; font-size:0.78rem; color:var(--gold)">⚙️ Cấu hình từ Cổng Quản Trị →</a>
+      <div style="padding-top:12px; border-top:1px solid var(--border); font-size:0.78rem; color:var(--muted); display:flex; flex-direction:column; gap:6px">
+        <div>⚖️ Trợ lý tư vấn pháp luật Việt Nam</div>
+        <a href="admin.html" style="color:var(--gold)">🛡️ Chuyển sang Cổng Quản Trị →</a>
       </div>
     </aside>
 
-    <!-- CENTER CHAT AREA -->
-    <main class="chat-main">
-      <div class="chat-messages" id="chatMessages"></div>
+    <!-- CENTER CHATGPT CONVERSATION STREAM -->
+    <main class="chatgpt-main">
+      <div class="chatgpt-stream" id="chatStream">
+        <div class="chatgpt-inner" id="chatMessages"></div>
+      </div>
 
-      <div class="chat-composer">
-        <textarea id="chatInput" rows="1" placeholder="Nhập câu hỏi pháp luật của bạn... (Nhấn Enter để gửi, Shift+Enter để xuống dòng)"></textarea>
-        <button class="btn btn-primary" id="sendBtn" onclick="handleSend()">Gửi câu hỏi ➤</button>
+      <div class="cgpt-composer-wrap">
+        <div class="cgpt-composer-box">
+          <textarea id="chatInput" rows="1" placeholder="Hỏi bất kỳ vấn đề pháp luật hoặc vụ án nào tại Việt Nam..." oninput="autoResize(this)"></textarea>
+          <button class="btn btn-primary btn-sm" id="sendBtn" style="border-radius:14px; padding:10px 16px" onclick="handleSend()">Gửi ➤</button>
+        </div>
+        <div style="text-align:center; font-size:0.73rem; color:var(--muted); margin-top:8px">
+          LuậtSư AI cung cấp thông tin pháp lý tham khảo dựa trên pháp luật Việt Nam hiện hành.
+        </div>
       </div>
     </main>
-
-    <!-- RIGHT LEGAL DOCUMENT VIEWER DRAWER -->
-    <aside class="law-drawer">
-      <div class="sidebar-section-title">📚 Trình Xem Điều Luật &amp; Tra Cứu</div>
-      <input type="text" id="lawSearchInput" class="input-field" style="padding:9px 12px; font-size:0.84rem" placeholder="Tìm nhanh tên luật, số điều..." oninput="renderLawList()" />
-
-      <div id="selectedLawBox"></div>
-
-      <div style="margin-top:16px">
-        <div class="sidebar-section-title">Kho văn bản đang áp dụng</div>
-        <div id="lawQuickList" style="display:flex; flex-direction:column; gap:8px"></div>
-      </div>
-    </aside>
   </div>
 
   <script src="js/legal-db.js"></script>
   <script src="js/agent-engine.js"></script>
   <script>
     const SCENARIOS = [
-      { icon: '💼', title: 'Sa thải trái pháp luật', q: 'Công ty đơn phương chấm dứt hợp đồng lao động không báo trước thì tôi được bồi thường bao nhiêu?' },
-      { icon: '🚦', title: 'Vượt đèn đỏ Nghị định 168', q: 'Từ năm 2025 xe máy vượt đèn đỏ bị phạt bao nhiêu tiền và trừ mấy điểm GPLX?' },
-      { icon: '📜', title: 'Phạt cọc mua nhà', q: 'Tôi đặt cọc mua nhà 100 triệu nhưng chủ nhà đổi ý không bán nữa thì có được phạt cọc gấp đôi không?' },
-      { icon: '🏠', title: 'Cấp Sổ đỏ Luật Đất đai 2024', q: 'Đất gia đình sử dụng ổn định trước năm 2014 không có giấy tờ có được cấp Sổ đỏ không?' },
-      { icon: '💍', title: 'Ly hôn & Quyền nuôi con', q: 'Vợ đang nuôi con 8 tháng tuổi thì chồng có được ly hôn đơn phương không? Con dưới 36 tháng ai nuôi?' },
-      { icon: '🚨', title: 'Lừa đảo chuyển khoản qua mạng', q: 'Tôi bị lừa chuyển khoản 15 triệu qua mạng xã hội thì có tố giác hình sự được không và cần làm gì?' }
+      { icon: '⚖️', title: 'Vụ án Lê Văn Luyện', q: 'Vụ án Lê Văn Luyện giết người sẽ bị xử phạt theo luật nào? Tại sao không bị tử hình?' },
+      { icon: '💼', title: 'Sa thải không báo trước', q: 'Công ty đơn phương chấm dứt hợp đồng lao động không báo trước thì tôi được bồi thường bao nhiêu?' },
+      { icon: '🚦', title: 'Vượt đèn đỏ Nghị định 168', q: 'Từ năm 2025 xe máy và ô tô vượt đèn đỏ bị phạt bao nhiêu tiền và trừ mấy điểm bằng lái?' },
+      { icon: '📜', title: 'Chủ nhà hủy cọc mua nhà', q: 'Tôi đặt cọc mua nhà 100 triệu nhưng chủ nhà đổi ý không bán nữa thì có được phạt cọc gấp đôi không?' },
+      { icon: '🏠', title: 'Cấp Sổ đỏ đất không giấy tờ', q: 'Đất gia đình sử dụng ổn định trước năm 2014 không có giấy tờ có được cấp Sổ đỏ theo Luật Đất đai 2024 không?' },
+      { icon: '💍', title: 'Ly hôn & quyền nuôi con', q: 'Vợ đang nuôi con 8 tháng tuổi thì chồng có quyền ly hôn đơn phương không? Con dưới 36 tháng ai nuôi?' }
     ];
 
     let chats = LegalStore.getChats();
-    let currentChatId = null;
-    let selectedDomain = 'all';
+    let currentChatId = chats[0]?.id || null;
+    let isBusy = false;
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+    }
 
     function initApp() {
-      const cfg = LegalStore.getConfig();
-      const activeDocs = LegalStore.getDocs().filter(d => d.status === 'active');
-      document.getElementById('agentModeLabel').textContent =
-        cfg.modelMode === 'gemini' && cfg.geminiApiKey ? `Gemini (${cfg.geminiModel})` : 'Built-in Legal RAG';
-      document.getElementById('activeDocsCount').textContent = activeDocs.length;
-      document.getElementById('strictModeLabel').textContent = cfg.strictCitationMode ? 'BẬT' : 'TẮT';
-
-      renderDomainFilters();
-      renderLawList();
-
-      if (chats.length > 0) {
-        currentChatId = chats[0].id;
-      }
       renderHistory();
       renderMessages();
 
@@ -117,19 +105,6 @@
           handleSend();
         }
       });
-    }
-
-    function renderDomainFilters() {
-      document.getElementById('domainFilterList').innerHTML = LEGAL_DOMAINS.map(d => `
-        <button class="domain-pill-btn ${selectedDomain === d.id ? 'active' : ''}" onclick="setDomainFilter('${d.id}')">
-          ${d.icon} ${d.name}
-        </button>
-      `).join('');
-    }
-
-    function setDomainFilter(id) {
-      selectedDomain = id;
-      renderDomainFilters();
     }
 
     function startNewChat() {
@@ -157,7 +132,7 @@
     function renderHistory() {
       const el = document.getElementById('chatHistoryList');
       if (!chats.length) {
-        el.innerHTML = '<div style="font-size:0.8rem; color:var(--muted); padding:6px 4px">Chưa có cuộc trò chuyện nào.</div>';
+        el.innerHTML = '<div style="font-size:0.8rem; color:var(--muted); padding:6px 4px">Chưa có đoạn chat nào.</div>';
         return;
       }
       el.innerHTML = chats.map(c => `
@@ -170,14 +145,15 @@
 
     function renderMessages() {
       const container = document.getElementById('chatMessages');
+      const stream = document.getElementById('chatStream');
       const chat = chats.find(c => c.id === currentChatId);
 
       if (!chat || !chat.messages.length) {
         container.innerHTML = `
-          <div class="welcome-box">
-            <span class="pill pill-neu" style="margin-bottom:12px">⚖️ LuậtSư AI Agent • Multi-Agent Legal RAG</span>
-            <h2>Xin chào! Tôi có thể hỗ trợ tra cứu vấn đề pháp lý nào cho bạn?</h2>
-            <p>Mọi câu trả lời đều hiển thị rõ quy trình suy luận của AI Agent và trích dẫn trực tiếp điều khoản văn bản pháp luật Việt Nam đang có hiệu lực.</p>
+          <div class="welcome-box" style="margin-top:4vh">
+            <div style="font-size:2.4rem; margin-bottom:10px">⚖️</div>
+            <h2>Tôi có thể giúp gì cho bạn hôm nay?</h2>
+            <p>Đặt bất kỳ câu hỏi nào về pháp luật Việt Nam, tình huống thực tế hoặc các vụ án điển hình — tôi sẽ trả lời trực tiếp, rõ ràng và dễ hiểu.</p>
             <div class="scenario-grid">
               ${SCENARIOS.map(s => `
                 <div class="scenario-card" onclick="askScenario('${s.q.replace(/'/g, "\\'")}')">
@@ -194,52 +170,35 @@
       container.innerHTML = chat.messages.map((m, idx) => {
         if (m.role === 'user') {
           return `
-            <div class="msg-row user">
-              <div class="msg-avatar">👤</div>
-              <div class="msg-bubble">${LegalAgentEngine.escapeHtml(m.text)}</div>
+            <div class="cgpt-row user">
+              <div class="cgpt-content">${LegalAgentEngine.escapeHtml(m.text)}</div>
             </div>
           `;
         }
-        const traceHtml = (m.trace || []).map(t => `
-          <div class="trace-step">
-            <strong>${t.agent}</strong>
-            <div><code>${t.tool}</code> — ${LegalAgentEngine.escapeHtml(t.detail)}</div>
-          </div>
-        `).join('');
 
-        const citHtml = (m.citations || []).map(c => `
-          <button class="citation-chip" onclick="openLawDoc('${c.id}')">📜 ${LegalAgentEngine.escapeHtml(c.label)} (${c.similarity}%)</button>
-        `).join('');
+        const citHtml = (m.citations && m.citations.length)
+          ? `<div class="citation-chips" style="margin-top:12px">
+              ${m.citations.map(c => `<button class="citation-chip" onclick="openLawModal('${c.id}')">📜 ${LegalAgentEngine.escapeHtml(c.label)}</button>`).join('')}
+            </div>`
+          : '';
 
         return `
-          <div class="msg-row">
+          <div class="cgpt-row assistant">
             <div class="msg-avatar">⚖️</div>
-            <div class="msg-bubble">
-              <details class="agent-trace" open>
-                <summary>
-                  <span>🤖 Luồng suy luận AI Agent (${(m.trace || []).length} bước • ${m.domain?.icon || '⚖️'} ${m.domain?.name || 'Pháp luật'})</span>
-                  <span style="color:var(--muted); font-weight:500">Ẩn/Hiện ▾</span>
-                </summary>
-                <div class="trace-steps">${traceHtml}</div>
-              </details>
-
-              ${citHtml ? `<div class="citation-chips">${citHtml}</div>` : ''}
-
-              <div>${m.answerHtml}</div>
-
-              <div class="msg-footer">
-                <span>⚠️ Thông tin mang tính tham khảo pháp lý • Độ tin cậy: <strong>${m.confidence}%</strong> • ${m.latencyMs}ms</span>
-                <div style="display:flex; gap:8px">
-                  <button class="btn btn-ghost btn-sm" style="padding:4px 10px; font-size:0.74rem" onclick="markHelpful(this)">👍 Hữu ích</button>
-                  <button class="btn btn-danger btn-sm" style="padding:4px 10px; font-size:0.74rem" onclick="flagMessage('${m.logId}', this)">🚩 Báo lỗi về Admin</button>
-                </div>
+            <div class="cgpt-content">
+              <div class="md-body">${m.answerHtml}</div>
+              ${citHtml}
+              <div class="cgpt-actions">
+                <button class="cgpt-icon-btn" onclick="copyAnswer(${idx}, this)">📋 Sao chép</button>
+                <button class="cgpt-icon-btn" onclick="markHelpful(this)">👍 Hữu ích</button>
+                <button class="cgpt-icon-btn" onclick="flagMessage('${m.logId}', this)">👎 Báo lỗi</button>
               </div>
             </div>
           </div>
         `;
       }).join('');
 
-      container.scrollTop = container.scrollHeight;
+      stream.scrollTop = stream.scrollHeight;
     }
 
     function askScenario(q) {
@@ -248,11 +207,16 @@
     }
 
     async function handleSend() {
+      if (isBusy) return;
       const ta = document.getElementById('chatInput');
       const query = ta.value.trim();
       if (!query) return;
 
+      isBusy = true;
+      document.getElementById('sendBtn').disabled = true;
       ta.value = '';
+      ta.style.height = 'auto';
+
       if (!currentChatId) {
         const newChat = {
           id: 'CHAT-' + Date.now(),
@@ -264,90 +228,105 @@
       }
 
       const chat = chats.find(c => c.id === currentChatId);
+      const historyBefore = [...chat.messages];
       chat.messages.push({ role: 'user', text: query });
       LegalStore.saveChats(chats);
       renderHistory();
       renderMessages();
 
-      // Show typing state
+      // Clean ChatGPT-style typing dots (no technical agent steps shown!)
       const container = document.getElementById('chatMessages');
-      const loadingEl = document.createElement('div');
-      loadingEl.className = 'msg-row';
-      loadingEl.innerHTML = `
+      const stream = document.getElementById('chatStream');
+      const typingRow = document.createElement('div');
+      typingRow.className = 'cgpt-row assistant';
+      typingRow.innerHTML = `
         <div class="msg-avatar">⚖️</div>
-        <div class="msg-bubble" style="color:var(--accent)">⏳ AI Agent đang định tuyến lĩnh vực, tra cứu Kho Văn Bản và xác thực điều khoản...</div>
+        <div class="cgpt-content">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
       `;
-      container.appendChild(loadingEl);
-      container.scrollTop = container.scrollHeight;
+      container.appendChild(typingRow);
+      stream.scrollTop = stream.scrollHeight;
 
-      const res = await LegalAgentEngine.run(query, { domain: selectedDomain, userName: 'Người dùng (User Portal)' });
+      const res = await LegalAgentEngine.run(query, {
+        userName: 'Người dùng',
+        history: historyBefore
+      });
+
+      // Smooth ChatGPT-like streaming reveal of the answer
+      const bodyTarget = typingRow.querySelector('.cgpt-content');
+      await streamMarkdownEffect(bodyTarget, res.rawMarkdown);
 
       chat.messages.push({
         role: 'assistant',
         logId: res.logId,
-        domain: res.domain,
-        trace: res.trace,
         citations: res.citations,
-        answerHtml: res.answerHtml,
-        confidence: res.confidence,
-        latencyMs: res.latencyMs
+        rawMarkdown: res.rawMarkdown,
+        answerHtml: res.answerHtml
       });
 
       LegalStore.saveChats(chats);
       renderMessages();
 
-      if (res.citations && res.citations.length > 0) {
-        openLawDoc(res.citations[0].id);
-      }
+      isBusy = false;
+      document.getElementById('sendBtn').disabled = false;
+      ta.focus();
+    }
+
+    function streamMarkdownEffect(targetEl, fullMd) {
+      return new Promise(resolve => {
+        const stream = document.getElementById('chatStream');
+        const words = fullMd.split(/(\s+)/);
+        let i = 0;
+        const step = Math.max(3, Math.ceil(words.length / 45));
+        const timer = setInterval(() => {
+          i += step;
+          if (i >= words.length) {
+            clearInterval(timer);
+            targetEl.innerHTML = `<div class="md-body">${LegalAgentEngine.renderMarkdown(fullMd)}</div>`;
+            stream.scrollTop = stream.scrollHeight;
+            resolve();
+          } else {
+            targetEl.innerHTML = `<div class="md-body">${LegalAgentEngine.renderMarkdown(words.slice(0, i).join(''))}</div>`;
+            stream.scrollTop = stream.scrollHeight;
+          }
+        }, 22);
+      });
+    }
+
+    function copyAnswer(msgIdx, btn) {
+      const chat = chats.find(c => c.id === currentChatId);
+      const text = chat?.messages?.[msgIdx]?.rawMarkdown || '';
+      if (!text) return;
+      navigator.clipboard?.writeText(text);
+      btn.textContent = '✓ Đã sao chép';
+      setTimeout(() => (btn.textContent = '📋 Sao chép'), 1800);
     }
 
     function markHelpful(btn) {
-      btn.textContent = '✓ Đã ghi nhận';
+      btn.textContent = '✓ Cảm ơn bạn';
       btn.disabled = true;
     }
 
     function flagMessage(logId, btn) {
-      const reason = prompt('Nhập lý do cần Luật sư / Quản trị viên kiểm duyệt lại câu trả lời này:', 'Cần xác minh thêm chi tiết áp dụng thực tế.');
+      const reason = prompt('Bạn muốn góp ý điểm nào chưa chính xác để Luật sư kiểm tra lại?', '');
       if (reason === null) return;
-      LegalStore.flagLogById(logId, reason);
-      btn.textContent = '🚩 Đã gửi Admin duyệt';
+      LegalStore.flagLogById(logId, reason || 'Người dùng báo lỗi câu trả lời.');
+      btn.textContent = '✓ Đã gửi phản hồi';
       btn.disabled = true;
     }
 
-    // RIGHT DRAWER: LEGAL DOCUMENT VIEWER
-    function openLawDoc(docId) {
+    function openLawModal(docId) {
       const doc = LegalStore.getDocs().find(d => d.id === docId);
       if (!doc) return;
-      const dom = LegalStore.getDomainInfo(doc.domain);
-      document.getElementById('selectedLawBox').innerHTML = `
-        <div class="law-doc-card" style="border-color:var(--accent)">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px">
-            <span class="pill pill-pos">✓ Còn hiệu lực</span>
-            <span style="font-size:0.74rem; color:var(--muted)">${doc.docNumber}</span>
-          </div>
-          <h4>${dom.icon} ${LegalAgentEngine.escapeHtml(doc.lawName)} — ${LegalAgentEngine.escapeHtml(doc.article)}</h4>
-          <div style="font-size:0.78rem; color:var(--gold); margin-bottom:8px">Hiệu lực từ: ${doc.effectiveDate} • ${LegalAgentEngine.escapeHtml(doc.title)}</div>
-          <div class="law-doc-content">${LegalAgentEngine.escapeHtml(doc.content)}</div>
-        </div>
-      `;
+      document.getElementById('lawModalTitle').textContent = `${doc.lawName} — ${doc.article}`;
+      document.getElementById('lawModalMeta').textContent = `Số hiệu: ${doc.docNumber} • Hiệu lực từ: ${doc.effectiveDate} • ${doc.title}`;
+      document.getElementById('lawModalContent').textContent = doc.content;
+      document.getElementById('lawModal').classList.remove('hidden');
     }
 
-    function renderLawList() {
-      const q = LegalAgentEngine.normalize(document.getElementById('lawSearchInput').value);
-      const docs = LegalStore.getDocs().filter(d => d.status === 'active').filter(d => {
-        if (!q) return true;
-        return LegalAgentEngine.normalize(d.lawName + ' ' + d.article + ' ' + d.title).includes(q);
-      });
-
-      document.getElementById('lawQuickList').innerHTML = docs.map(d => {
-        const dom = LegalStore.getDomainInfo(d.domain);
-        return `
-          <div class="history-item" style="flex-direction:column; align-items:flex-start; gap:3px" onclick="openLawDoc('${d.id}')">
-            <strong style="font-size:0.82rem; color:#fff">${dom.icon} ${LegalAgentEngine.escapeHtml(d.lawName)}</strong>
-            <span style="font-size:0.75rem; color:var(--accent)">${LegalAgentEngine.escapeHtml(d.article)} — ${LegalAgentEngine.escapeHtml(d.title)}</span>
-          </div>
-        `;
-      }).join('');
+    function closeLawModal() {
+      document.getElementById('lawModal').classList.add('hidden');
     }
 
     initApp();

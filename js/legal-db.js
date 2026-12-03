@@ -40,16 +40,16 @@ const DEFAULT_LEGAL_DOCS = [
     domain: 'laodong',
     lawName: 'Bộ luật Lao động 2019',
     docNumber: '45/2019/QH14',
-    article: 'Điều 25 & Điều 27',
+    article: 'Điều 25, 26 & Điều 27',
     title: 'Thời gian thử việc, tiền lương thử việc và kết thúc thử việc',
     effectiveDate: '01/01/2021',
     status: 'active',
     keywords: ['thử việc', 'lương thử việc', '85%', 'thời gian thử việc', 'hủy thử việc', 'nghỉ thử việc'],
     summary: 'Thời gian thử việc tối đa 60 ngày (trình độ cao đẳng trở lên), lương thử việc ít nhất bằng 85% mức lương chính thức; mỗi bên có quyền hủy bỏ không cần báo trước.',
-    content: 'Điều 25 quy định thời gian thử việc chỉ áp dụng 01 lần đối với một công việc:\n- Không quá 180 ngày đối với công việc của người quản lý doanh nghiệp.\n- Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên.\n- Không quá 30 ngày đối với trình độ trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ.\n- Không quá 06 ngày làm việc đối với công việc khác.\n\nĐiều 26: Tiền lương thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.\nĐiều 27: Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc mà không cần báo trước và không phải bồi thường.',
+    content: 'Điều 25 quy định thời gian thử việc chỉ áp dụng 01 lần đối với một công việc: tối đa 180 ngày (người quản lý doanh nghiệp), 60 ngày (cao đẳng trở lên), 30 ngày (trung cấp/công nhân kỹ thuật), 06 ngày làm việc (công việc khác).\nĐiều 26: Tiền lương thử việc ít nhất bằng 85% mức lương chính thức.\nĐiều 27: Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc mà không cần báo trước và không phải bồi thường.',
     actionSteps: [
       'Kiểm tra hợp đồng thử việc xem thời hạn và mức lương có đạt tối thiểu 85% hay không.',
-      'Nếu doanh nghiệp ép thử việc quá thời hạn hoặc trả thấp hơn 85%, yêu cầu điều chỉnh hoặc phản ánh tới Thanh tra Sở Lao động - TB&XH.'
+      'Nếu doanh nghiệp vi phạm, yêu cầu điều chỉnh hoặc phản ánh tới Thanh tra Sở Lao động - TB&XH.'
     ]
   },
   {
@@ -63,10 +63,10 @@ const DEFAULT_LEGAL_DOCS = [
     status: 'active',
     keywords: ['làm thêm giờ', 'ot', 'tăng ca', 'lương tăng ca', 'ban đêm', 'ngày lễ', 'chủ nhật', '150%', '200%', '300%'],
     summary: 'Làm thêm giờ ngày thường hưởng ít nhất 150%, ngày nghỉ hằng tuần 200%, ngày lễ Tết 300% (chưa kể tiền lương ngày lễ đối với người hưởng lương ngày).',
-    content: 'Theo Điều 98 Bộ luật Lao động 2019, người lao động làm thêm giờ được trả lương tính theo đơn giá tiền lương hoặc tiền lương thực trả:\n- Vào ngày thường: ít nhất bằng 150%.\n- Vào ngày nghỉ hằng tuần: ít nhất bằng 200%.\n- Vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương: ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết đối với người lao động hưởng lương ngày.\n- Làm việc vào ban đêm (22h–06h): trả thêm ít nhất 30% tiền lương tính theo đơn giá ngày làm việc bình thường; nếu làm thêm giờ vào ban đêm còn được trả thêm 20% tiền lương của công việc làm vào ban ngày.\n- Điều 107: Tổng số giờ làm thêm không quá 40 giờ/tháng và không quá 200 giờ/năm (một số ngành đặc thù tối đa 300 giờ/năm) và phải có sự đồng ý của người lao động.',
+    content: 'Theo Điều 98 Bộ luật Lao động 2019: làm thêm giờ ngày thường ít nhất 150%, ngày nghỉ hằng tuần ít nhất 200%, ngày nghỉ lễ/tết ít nhất 300%. Làm việc ban đêm (22h–06h) được trả thêm ít nhất 30%; làm thêm giờ ban đêm trả thêm 20% tiền lương công việc ban ngày. Tổng giờ làm thêm không quá 40 giờ/tháng và 200 giờ/năm (một số ngành đặc thù tối đa 300 giờ/năm).',
     actionSteps: [
-      'Lưu giữ bảng chấm công, xác nhận tăng ca của quản lý và phiếu lương hằng tháng.',
-      'Tính đối chiếu lại số giờ tăng ca theo hệ số 150% / 200% / 300% để đề nghị phòng Nhân sự chi trả bổ sung nếu thiếu.'
+      'Lưu giữ bảng chấm công, xác nhận tăng ca và phiếu lương hằng tháng.',
+      'Đối chiếu số giờ tăng ca theo hệ số 150%/200%/300% để yêu cầu chi trả đầy đủ.'
     ]
   },
 
@@ -82,11 +82,11 @@ const DEFAULT_LEGAL_DOCS = [
     status: 'active',
     keywords: ['đặt cọc', 'phạt cọc', 'mất cọc', 'mua nhà', 'thuê nhà', 'hủy cọc', 'gấp đôi', 'trả lại cọc'],
     summary: 'Bên đặt cọc từ chối giao kết sẽ mất tài sản đặt cọc; bên nhận đặt cọc từ chối giao kết phải trả lại tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc (trừ khi có thỏa thuận khác).',
-    content: 'Điều 328 Bộ luật Dân sự 2015 quy định:\n1. Đặt cọc là việc một bên giao cho bên kia một khoản tiền hoặc tài sản có giá trị trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền.\n- Nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc.\n- Nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc (thường gọi là phạt cọc gấp đôi), trừ trường hợp có thỏa thuận khác.',
+    content: 'Điều 328 Bộ luật Dân sự 2015: Nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc. Nếu bên nhận đặt cọc từ chối thì phải trả lại tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc (phạt cọc gấp đôi), trừ trường hợp có thỏa thuận khác.',
     actionSteps: [
-      'Đọc kỹ điều khoản thỏa thuận về phạt cọc và trường hợp bất khả kháng trong giấy đặt cọc.',
-      'Lập vi bằng hoặc gửi thông báo yêu cầu thực hiện hợp đồng đúng hạn để làm chứng cứ bên kia từ chối giao kết.',
-      'Nếu không thương lượng được, nộp đơn khởi kiện tranh chấp hợp đồng đặt cọc tại Tòa án nhân dân nơi bị đơn cư trú.'
+      'Đọc kỹ điều khoản thỏa thuận về phạt cọc và bất khả kháng trong giấy đặt cọc.',
+      'Lập vi bằng hoặc gửi thông báo yêu cầu thực hiện hợp đồng đúng hạn để làm chứng cứ.',
+      'Khởi kiện tranh chấp hợp đồng đặt cọc tại Tòa án nhân dân nơi bị đơn cư trú nếu không thỏa thuận được.'
     ]
   },
   {
@@ -99,12 +99,11 @@ const DEFAULT_LEGAL_DOCS = [
     effectiveDate: '01/01/2017',
     status: 'active',
     keywords: ['vay tiền', 'lãi suất', 'cho vay', 'vay nặng lãi', '20%', 'nợ', 'trả nợ', 'hợp đồng vay'],
-    summary: 'Lãi suất vay do các bên thỏa thuận nhưng không được vượt quá 20%/năm của khoản tiền vay; phần vượt quá không có hiệu lực.',
-    content: 'Điều 468 Bộ luật Dân sự 2015:\n1. Lãi suất vay do các bên thỏa thuận. Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác (như tổ chức tín dụng).\nTrường hợp lãi suất theo thỏa thuận vượt quá lãi suất giới hạn thì mức lãi suất vượt quá không có hiệu lực.\n2. Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp thì lãi suất được xác định bằng 50% mức lãi suất giới hạn (tức 10%/năm).\nLưu ý: Nếu cho vay lãi suất gấp 05 lần mức tối đa (từ 100%/năm trở lên) và thu lợi bất chính từ 30 triệu đồng trở lên có thể bị truy cứu trách nhiệm hình sự về tội Cho vay lãi nặng theo Điều 201 Bộ luật Hình sự.',
+    summary: 'Lãi suất vay dân sự không được vượt quá 20%/năm của khoản tiền vay; phần vượt quá không có hiệu lực. Cho vay từ 100%/năm trở lên thu lợi từ 30 triệu có thể bị xử lý hình sự (Điều 201 BLHS).',
+    content: 'Điều 468 BLDS 2015 quy định lãi suất theo thỏa thuận không vượt quá 20%/năm (trừ tổ chức tín dụng). Nếu có thỏa thuận trả lãi nhưng không rõ mức lãi và có tranh chấp thì áp dụng 10%/năm. Nếu cho vay gấp 05 lần mức tối đa (≥ 100%/năm) thu lợi bất chính từ 30 triệu đồng trở lên bị truy cứu Tội cho vay lãi nặng (Điều 201 BLHS 2015).',
     actionSteps: [
-      'Lưu giữ giấy vay tiền, lịch sử chuyển khoản ngân hàng và tin nhắn xác nhận nợ/lãi suất.',
-      'Nếu bị đòi lãi vượt 20%/năm, bạn chỉ có nghĩa vụ trả gốc và tối đa 20%/năm lãi hợp pháp.',
-      'Trường hợp bị đe dọa, cưỡng ép bởi tín dụng đen, trình báo ngay Công an địa phương.'
+      'Lưu giữ giấy vay tiền, sao kê chuyển khoản và tin nhắn xác nhận.',
+      'Trình báo ngay Công an nếu bị tín dụng đen đe dọa, cưỡng ép.'
     ]
   },
   {
@@ -116,13 +115,12 @@ const DEFAULT_LEGAL_DOCS = [
     title: 'Thừa kế theo pháp luật, hàng thừa kế và người thừa kế không phụ thuộc di chúc',
     effectiveDate: '01/01/2017',
     status: 'active',
-    keywords: ['thừa kế', 'di chúc', 'chia tài sản', 'hàng thừa kế', 'con cái', 'cha mẹ', 'vợ chồng', 'không phụ thuộc di chúc'],
-    summary: 'Hàng thừa kế thứ nhất gồm vợ/chồng, cha mẹ đẻ, cha mẹ nuôi, con đẻ, con nuôi. Con chưa thành niên, cha mẹ, vợ/chồng vẫn được hưởng ít nhất 2/3 suất theo pháp luật dù không có tên trong di chúc.',
-    content: 'Điều 651 quy định hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết. Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau.\n\nĐiều 644 quy định người thừa kế không phụ thuộc vào nội dung di chúc gồm: con chưa thành niên, cha, mẹ, vợ, chồng; con thành niên mà không có khả năng lao động. Những người này vẫn được hưởng phần di sản bằng 2/3 suất của một người thừa kế theo pháp luật nếu di sản được chia theo pháp luật, trong trường hợp họ không được người lập di chúc cho hưởng di sản hoặc chỉ cho hưởng ít hơn 2/3 suất đó.',
+    keywords: ['thừa kế', 'di chúc', 'chia tài sản', 'hàng thừa kế', 'con cái', 'cha mẹ', 'vợ chồng'],
+    summary: 'Hàng thừa kế thứ nhất gồm vợ/chồng, cha mẹ đẻ/nuôi, con đẻ/nuôi. Con chưa thành niên, cha mẹ, vợ/chồng vẫn hưởng ít nhất 2/3 suất theo pháp luật dù không có tên trong di chúc.',
+    content: 'Điều 651 BLDS 2015 quy định hàng thừa kế thứ nhất được hưởng phần di sản bằng nhau. Điều 644 quy định người thừa kế không phụ thuộc nội dung di chúc (con chưa thành niên, cha, mẹ, vợ, chồng, con thành niên mất khả năng lao động) vẫn hưởng tối thiểu 2/3 một suất thừa kế theo pháp luật.',
     actionSteps: [
-      'Xác định rõ di sản để lại (tài sản riêng hay 1/2 khối tài sản chung vợ chồng) và kiểm tra tính hợp pháp của di chúc (nếu có).',
-      'Thực hiện thủ tục khai nhận/phân chia di sản thừa kế tại tổ chức hành nghề công chứng nếu các bên đồng thuận.',
-      'Nếu phát sinh tranh chấp, nộp đơn khởi kiện chia thừa kế tại Tòa án (thời hiệu 30 năm đối với bất động sản, 10 năm đối với động sản).'
+      'Xác định khối di sản riêng/chung và kiểm tra tính hợp pháp của di chúc.',
+      'Thực hiện khai nhận di sản tại tổ chức công chứng hoặc khởi kiện chia thừa kế tại Tòa án.'
     ]
   },
 
@@ -136,13 +134,12 @@ const DEFAULT_LEGAL_DOCS = [
     title: 'Điều kiện chuyển nhượng, tặng cho quyền sử dụng đất (Sổ đỏ)',
     effectiveDate: '01/08/2024',
     status: 'active',
-    keywords: ['đất đai', 'chuyển nhượng', 'mua bán đất', 'sổ đỏ', 'sang tên', 'tặng cho', 'điều kiện bán đất', 'tranh chấp đất'],
-    summary: 'Để chuyển nhượng quyền sử dụng đất cần đủ 5 điều kiện: có Giấy chứng nhận (Sổ đỏ), đất không có tranh chấp, không bị kê biên, còn thời hạn sử dụng và không bị áp dụng biện pháp khẩn cấp tạm thời.',
-    content: 'Theo Điều 45 Luật Đất đai 2024, người sử dụng đất được thực hiện quyền chuyển nhượng, tặng cho, thế chấp quyền sử dụng đất khi có đủ các điều kiện sau:\n1. Có Giấy chứng nhận quyền sử dụng đất (Sổ đỏ/Sổ hồng), trừ một số trường hợp thừa kế hoặc chuyển đổi đất nông nghiệp.\n2. Đất không có tranh chấp hoặc tranh chấp đã được giải quyết bởi cơ quan nhà nước có thẩm quyền.\n3. Quyền sử dụng đất không bị kê biên, áp dụng biện pháp khác để bảo đảm thi hành án.\n4. Trong thời hạn sử dụng đất.\n5. Quyền sử dụng đất không bị áp dụng biện pháp khẩn cấp tạm thời.\n\nHợp đồng chuyển nhượng quyền sử dụng đất phải được công chứng hoặc chứng thực và đăng ký biến động tại Văn phòng đăng ký đất đai trong thời hạn 30 ngày.',
+    keywords: ['đất đai', 'chuyển nhượng', 'mua bán đất', 'sổ đỏ', 'sang tên', 'tặng cho', 'tranh chấp đất'],
+    summary: 'Cần đủ 5 điều kiện: có Sổ đỏ, không tranh chấp, không bị kê biên, còn thời hạn sử dụng và không bị áp dụng biện pháp khẩn cấp tạm thời.',
+    content: 'Theo Điều 45 Luật Đất đai 2024, chuyển nhượng quyền sử dụng đất cần có Giấy chứng nhận, đất không tranh chấp, không kê biên, trong thời hạn sử dụng và không bị áp dụng biện pháp khẩn cấp tạm thời. Hợp đồng phải công chứng/chứng thực và đăng ký biến động trong 30 ngày.',
     actionSteps: [
-      'Kiểm tra thông tin quy hoạch và tình trạng ngăn chặn/tranh chấp tại Văn phòng đăng ký đất đai hoặc UBND xã/phường.',
-      'Ký hợp đồng chuyển nhượng có công chứng/chứng thực tại Phòng/Văn phòng Công chứng.',
-      'Kê khai thuế thu nhập cá nhân (2%), lệ phí trước bạ (0.5%) và nộp hồ sơ đăng ký biến động sang tên trong 30 ngày.'
+      'Kiểm tra quy hoạch và tình trạng tranh chấp tại Văn phòng đăng ký đất đai.',
+      'Công chứng hợp đồng, nộp thuế TNCN (2%), lệ phí trước bạ (0.5%) và sang tên trong 30 ngày.'
     ]
   },
   {
@@ -155,11 +152,11 @@ const DEFAULT_LEGAL_DOCS = [
     effectiveDate: '01/08/2024',
     status: 'active',
     keywords: ['làm sổ đỏ', 'không có giấy tờ', 'cấp sổ đỏ', 'đất không giấy tờ', 'trước 2014', 'sử dụng ổn định'],
-    summary: 'Luật Đất đai 2024 mở rộng mốc thời gian xem xét cấp Sổ đỏ cho hộ gia đình, cá nhân sử dụng đất ổn định không có giấy tờ trước ngày 01/07/2014 nếu không vi phạm pháp luật đất đai và không tranh chấp.',
-    content: 'Theo Điều 138 Luật Đất đai 2024, hộ gia đình, cá nhân đang sử dụng đất ổn định mà không có giấy tờ về quyền sử dụng đất, không vi phạm pháp luật về đất đai, không thuộc trường hợp đất giao trái thẩm quyền, được UBND cấp xã xác nhận không có tranh chấp thì được xem xét cấp Giấy chứng nhận theo 3 mốc thời gian:\n- Sử dụng trước ngày 18/12/1980.\n- Sử dụng từ ngày 18/12/1980 đến trước ngày 15/10/1993.\n- Sử dụng từ ngày 15/10/1993 đến trước ngày 01/07/2014 (mở rộng thêm 10 năm so với Luật Đất đai 2013).',
+    summary: 'Mở rộng mốc xem xét cấp Sổ đỏ cho đất sử dụng ổn định không có giấy tờ trước ngày 01/07/2014 nếu không vi phạm pháp luật đất đai và không tranh chấp.',
+    content: 'Điều 138 Luật Đất đai 2024 xem xét cấp Giấy chứng nhận cho hộ gia đình, cá nhân sử dụng đất ổn định không có giấy tờ theo 3 mốc: trước 18/12/1980; từ 18/12/1980 đến trước 15/10/1993; và từ 15/10/1993 đến trước 01/07/2014.',
     actionSteps: [
-      'Chuẩn bị hồ sơ chứng minh quá trình sử dụng đất ổn định (biên lai nộp thuế đất, hộ khẩu, hóa đơn điện nước, xác nhận khu dân cư).',
-      'Nộp đơn đăng ký cấp Giấy chứng nhận lần đầu tại UBND cấp xã hoặc Bộ phận Một cửa UBND cấp huyện.'
+      'Chuẩn bị giấy tờ chứng minh quá trình sử dụng ổn định (thuế đất, hộ khẩu, hóa đơn điện nước).',
+      'Nộp hồ sơ đăng ký cấp Sổ đỏ lần đầu tại UBND cấp xã hoặc Bộ phận Một cửa cấp huyện.'
     ]
   },
 
@@ -173,12 +170,12 @@ const DEFAULT_LEGAL_DOCS = [
     title: 'Thủ tục ly hôn thuận tình, đơn phương và nguyên tắc chia tài sản chung',
     effectiveDate: '01/01/2015',
     status: 'active',
-    keywords: ['ly hôn', 'đơn phương', 'thuận tình', 'chia tài sản', 'tài sản chung', 'tài sản riêng', 'vợ chồng', 'mang thai'],
-    summary: 'Tài sản chung vợ chồng về nguyên tắc chia đôi có tính đến công sức đóng góp và lỗi của mỗi bên. Chồng không có quyền yêu cầu ly hôn khi vợ đang có thai, sinh con hoặc nuôi con dưới 12 tháng tuổi.',
-    content: '1. Quyền yêu cầu ly hôn (Điều 51): Vợ, chồng hoặc cả hai người có quyền yêu cầu Tòa án giải quyết ly hôn. Riêng chồng không có quyền yêu cầu ly hôn trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi.\n2. Ly hôn đơn phương (Điều 56): Tòa án cho ly hôn nếu có căn cứ về việc vợ, chồng có hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ làm hôn nhân lâm vào tình trạng trầm trọng.\n3. Chia tài sản (Điều 59): Tài sản chung của vợ chồng được chia đôi nhưng có tính đến các yếu tố: hoàn cảnh gia đình, công sức đóng góp tạo lập tài sản (lao động trong gia đình được coi như lao động có thu nhập), bảo vệ lợi ích chính đáng của mỗi bên và lỗi của mỗi bên trong vi phạm quyền, nghĩa vụ vợ chồng.',
+    keywords: ['ly hôn', 'đơn phương', 'thuận tình', 'chia tài sản', 'tài sản chung', 'vợ chồng', 'mang thai'],
+    summary: 'Tài sản chung chia đôi có xét công sức đóng góp và lỗi mỗi bên. Chồng không có quyền yêu cầu ly hôn khi vợ đang mang thai, sinh con hoặc nuôi con dưới 12 tháng tuổi.',
+    content: 'Điều 51: Chồng không có quyền yêu cầu ly hôn khi vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi. Điều 59: Tài sản chung chia đôi có tính đến hoàn cảnh gia đình, công sức đóng góp (lao động nội trợ được tính như lao động có thu nhập) và lỗi của mỗi bên.',
     actionSteps: [
-      'Chuẩn bị hồ sơ: Đơn xin ly hôn, Giấy đăng ký kết hôn bản chính, CCCD, Giấy khai sinh con, giấy tờ chứng minh tài sản chung/riêng.',
-      'Nộp hồ sơ tại Tòa án nhân dân cấp quận/huyện nơi cư trú của bị đơn (ly hôn đơn phương) hoặc một trong hai bên (thuận tình).'
+      'Chuẩn bị Đơn xin ly hôn, Giấy đăng ký kết hôn bản chính, CCCD, Giấy khai sinh con, giấy tờ tài sản.',
+      'Nộp tại TAND quận/huyện nơi bị đơn cư trú (đơn phương) hoặc nơi một bên cư trú (thuận tình).'
     ]
   },
   {
@@ -190,12 +187,12 @@ const DEFAULT_LEGAL_DOCS = [
     title: 'Quyền trực tiếp nuôi con sau ly hôn và nghĩa vụ cấp dưỡng',
     effectiveDate: '01/01/2015',
     status: 'active',
-    keywords: ['nuôi con', 'quyền nuôi con', 'con dưới 36 tháng', 'cấp dưỡng', 'con trên 7 tuổi', 'ly hôn'],
-    summary: 'Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi (trừ khi mẹ không đủ điều kiện); con từ đủ 07 tuổi trở lên phải xem xét nguyện vọng của con; người không trực tiếp nuôi con có nghĩa vụ cấp dưỡng.',
-    content: 'Theo Điều 81 Luật Hôn nhân và Gia đình 2014:\n- Vợ, chồng thỏa thuận về người trực tiếp nuôi con; nếu không thỏa thuận được thì Tòa án quyết định giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con.\n- Nếu con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con.\n- Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ trường hợp người mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con.\n- Điều 82: Cha, mẹ không trực tiếp nuôi con có nghĩa vụ cấp dưỡng cho con và có quyền, nghĩa vụ thăm nom con mà không ai được cản trở.',
+    keywords: ['nuôi con', 'quyền nuôi con', 'con dưới 36 tháng', 'cấp dưỡng', 'con trên 7 tuổi'],
+    summary: 'Con dưới 36 tháng tuổi giao cho mẹ trực tiếp nuôi (trừ khi mẹ không đủ điều kiện); con từ đủ 07 tuổi trở lên xem xét nguyện vọng của con; bên không nuôi con có nghĩa vụ cấp dưỡng.',
+    content: 'Điều 81 & 82 Luật HN&GĐ 2014: Con dưới 36 tháng giao mẹ trực tiếp nuôi; con từ đủ 07 tuổi xem xét nguyện vọng của con. Người không trực tiếp nuôi con phải cấp dưỡng và có quyền thăm nom không ai được cản trở.',
     actionSteps: [
-      'Thu thập tài liệu chứng minh điều kiện nuôi con tốt hơn: thu nhập ổn định, chỗ ở hợp pháp, thời gian chăm sóc, môi trường giáo dục.',
-      'Yêu cầu Tòa án ghi nhận mức cấp dưỡng cụ thể trong bản án/quyết định ly hôn để làm căn cứ thi hành án nếu bên kia trốn tránh.'
+      'Chứng minh điều kiện nuôi con tốt nhất (thu nhập, chỗ ở, thời gian chăm sóc).',
+      'Yêu cầu ghi rõ mức cấp dưỡng cụ thể trong bản án/quyết định ly hôn.'
     ]
   },
 
@@ -203,36 +200,34 @@ const DEFAULT_LEGAL_DOCS = [
   {
     id: 'GT-01',
     domain: 'giaothong',
-    lawName: 'Nghị định 168/2024/NĐ-CP & Luật TTATGTĐB 2024',
+    lawName: 'Nghị định 168/2024/NĐ-CP',
     docNumber: '168/2024/NĐ-CP',
     article: 'Điều 6 & Điều 7',
     title: 'Mức phạt vượt đèn đỏ và trừ điểm Giấy phép lái xe từ năm 2025',
     effectiveDate: '01/01/2025',
     status: 'active',
     keywords: ['vượt đèn đỏ', 'đèn đỏ', 'nghị định 168', 'trừ điểm', 'gplx', 'bằng lái', 'phạt giao thông', 'ô tô', 'xe máy'],
-    summary: 'Từ 01/01/2025 theo Nghị định 168/2024/NĐ-CP: Vượt đèn đỏ ô tô phạt 18–20 triệu đồng (trừ 04 điểm GPLX); xe máy phạt 4–6 triệu đồng (trừ 04 điểm GPLX).',
-    content: 'Nghị định 168/2024/NĐ-CP (hiệu lực từ 01/01/2025) quy định mức phạt hành vi không chấp hành hiệu lệnh của đèn tín hiệu giao thông (vượt đèn đỏ):\n1. Đối với người điều khiển xe ô tô (Điều 6):\n- Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng.\n- Trừ 04 điểm Giấy phép lái xe.\n- Nếu gây tai nạn giao thông: phạt 20–22 triệu đồng và trừ 10 điểm GPLX.\n2. Đối với người điều khiển xe mô tô, xe gắn máy (Điều 7):\n- Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng.\n- Trừ 04 điểm Giấy phép lái xe.\n- Nếu gây tai nạn giao thông: phạt 10–14 triệu đồng và trừ 10 điểm GPLX.',
+    summary: 'Từ 01/01/2025: Vượt đèn đỏ ô tô phạt 18–20 triệu (trừ 04 điểm GPLX); xe máy phạt 4–6 triệu (trừ 04 điểm GPLX).',
+    content: 'Nghị định 168/2024/NĐ-CP (từ 01/01/2025): Ô tô vượt đèn đỏ phạt 18–20 triệu đồng, trừ 04 điểm GPLX (gây tai nạn phạt 20–22 triệu, trừ 10 điểm). Xe máy vượt đèn đỏ phạt 4–6 triệu đồng, trừ 04 điểm GPLX (gây tai nạn phạt 10–14 triệu, trừ 10 điểm).',
     actionSteps: [
-      'Kiểm tra biên bản vi phạm hoặc tra cứu phạt nguội trên cổng thông tin Cục CSGT (csgt.vn) / ứng dụng VNeTraffic.',
-      'Nộp phạt trực tuyến qua Cổng Dịch vụ công Quốc gia trong thời hạn quy định để tránh bị tính tiền chậm nộp 0.05%/ngày.',
-      'Nếu bị trừ hết 12 điểm GPLX, không được lái xe và phải kiểm tra kiến thức pháp luật sau ít nhất 06 tháng để phục hồi điểm.'
+      'Tra cứu phạt nguội trên csgt.vn hoặc ứng dụng VNeTraffic.',
+      'Nộp phạt trực tuyến qua Cổng Dịch vụ công Quốc gia đúng hạn.'
     ]
   },
   {
     id: 'GT-02',
     domain: 'giaothong',
-    lawName: 'Nghị định 168/2024/NĐ-CP & Luật TTATGTĐB 2024',
+    lawName: 'Nghị định 168/2024/NĐ-CP',
     docNumber: '168/2024/NĐ-CP',
     article: 'Điều 6 & Điều 7 (Nồng độ cồn)',
     title: 'Mức xử phạt vi phạm nồng độ cồn đối với ô tô và xe máy',
     effectiveDate: '01/01/2025',
     status: 'active',
     keywords: ['nồng độ cồn', 'uống rượu bia', 'thổi cồn', 'tước bằng', 'phạt cồn', 'bia rượu', 'lái xe'],
-    summary: 'Tuyệt đối cấm có nồng độ cồn khi lái xe. Ô tô phạt từ 6–40 triệu đồng (trừ điểm hoặc tước GPLX đến 24 tháng); xe máy phạt từ 2–10 triệu đồng.',
-    content: 'Theo Nghị định 168/2024/NĐ-CP:\n1. Xe ô tô:\n- Mức 1 (chưa vượt quá 50mg/100ml máu hoặc 0,25mg/1L khí thở): phạt 6–8 triệu đồng, trừ 04 điểm GPLX.\n- Mức 2 (vượt 50–80mg/100ml máu hoặc 0,25–0,4mg/1L khí thở): phạt 18–20 triệu đồng, trừ 10 điểm GPLX.\n- Mức 3 (vượt quá 80mg/100ml máu hoặc 0,4mg/1L khí thở): phạt 30–40 triệu đồng, tước quyền sử dụng GPLX 22–24 tháng.\n2. Xe máy:\n- Mức 1: phạt 2–3 triệu đồng, trừ 04 điểm GPLX.\n- Mức 2: phạt 6–8 triệu đồng, trừ 10 điểm GPLX.\n- Mức 3: phạt 8–10 triệu đồng, tước GPLX 22–24 tháng.',
+    summary: 'Cấm tuyệt đối nồng độ cồn khi lái xe. Ô tô phạt 6–40 triệu đồng (trừ điểm hoặc tước GPLX 22–24 tháng); xe máy phạt 2–10 triệu đồng.',
+    content: 'Nghị định 168/2024/NĐ-CP: Ô tô mức 1 (6–8 triệu, trừ 4 điểm), mức 2 (18–20 triệu, trừ 10 điểm), mức 3 (30–40 triệu, tước GPLX 22–24 tháng). Xe máy mức 1 (2–3 triệu, trừ 4 điểm), mức 2 (6–8 triệu, trừ 10 điểm), mức 3 (8–10 triệu, tước GPLX 22–24 tháng).',
     actionSteps: [
-      'Chấp hành yêu cầu đo nồng độ cồn của CSGT (hành vi không chấp hành bị phạt ở khung cao nhất).',
-      'Kiểm tra niêm phong ống thổi và biên bản ghi nhận chỉ số đo thực tế trước khi ký.'
+      'Chấp hành đo nồng độ cồn của CSGT và kiểm tra niêm phong ống thổi trước khi đo.'
     ]
   },
 
@@ -247,16 +242,32 @@ const DEFAULT_LEGAL_DOCS = [
     effectiveDate: '01/01/2021',
     status: 'active',
     keywords: ['thành lập công ty', 'công ty tnhh', 'vốn điều lệ', 'góp vốn', '90 ngày', 'đăng ký kinh doanh', 'doanh nghiệp'],
-    summary: 'Hồ sơ đăng ký doanh nghiệp nộp qua Cổng thông tin quốc gia (3 ngày làm việc). Thành viên/chủ sở hữu phải góp đủ vốn điều lệ trong vòng 90 ngày kể từ ngày cấp Giấy chứng nhận ĐKDN.',
-    content: 'Theo Luật Doanh nghiệp 2020:\n1. Hồ sơ thành lập Công ty TNHH gồm: Giấy đề nghị đăng ký doanh nghiệp, Điều lệ công ty, Danh sách thành viên (nếu từ 2 thành viên trở lên), bản sao CCCD/hộ chiếu của thành viên và người đại diện theo pháp luật.\n2. Thời hạn giải quyết: 03 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ tại Phòng Đăng ký kinh doanh (Sở Kế hoạch và Đầu tư).\n3. Thời hạn góp vốn (Điều 47 & Điều 75): Chủ sở hữu/thành viên phải góp đủ và đúng loại tài sản đã cam kết trong thời hạn 90 ngày kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp. Nếu không góp đủ, phải đăng ký điều chỉnh giảm vốn điều lệ trong 30 ngày.',
+    summary: 'Giải quyết đăng ký doanh nghiệp trong 03 ngày làm việc qua mạng; phải góp đủ vốn điều lệ trong 90 ngày kể từ ngày cấp Giấy chứng nhận ĐKDN.',
+    content: 'Luật Doanh nghiệp 2020: Hồ sơ gồm Giấy đề nghị ĐKDN, Điều lệ công ty, Danh sách thành viên, bản sao CCCD. Giải quyết trong 03 ngày làm việc. Thành viên/chủ sở hữu phải góp đủ vốn trong 90 ngày (Điều 47 & 75).',
     actionSteps: [
-      'Tra cứu tên doanh nghiệp và ngành nghề kinh doanh trên dangkykinhdoanh.gov.vn.',
-      'Nộp hồ sơ trực tuyến qua Cổng thông tin quốc gia về đăng ký doanh nghiệp.',
-      'Sau khi có giấy phép: khắc dấu, mở tài khoản ngân hàng công ty, mua chữ ký số, nộp tờ khai lệ phí môn bài (miễn năm đầu) và góp đủ vốn trong 90 ngày.'
+      'Tra cứu tên doanh nghiệp và nộp hồ sơ trực tuyến trên dangkykinhdoanh.gov.vn.',
+      'Khắc dấu, mở tài khoản ngân hàng công ty, mua chữ ký số và góp đủ vốn trong 90 ngày.'
     ]
   },
 
-  // 7. HÌNH SỰ
+  // 7. HÌNH SỰ (MỞ RỘNG ĐẦY ĐỦ: GIẾT NGƯỜI, CƯỚP, NGƯỜI DƯỚI 18 TUỔI / LÊ VĂN LUYỆN, THƯƠNG TÍCH, TRỘM CẮP, LỪA ĐẢO, VU KHỐNG, MA TÚY, ĐÁNH BẠC)
+  {
+    id: 'HS-00',
+    domain: 'hinhsu',
+    lawName: 'Bộ luật Hình sự 2015 (sửa đổi 2017) & BLHS 1999',
+    docNumber: '100/2015/QH13',
+    article: 'Điều 123, Điều 168, Điều 91 & Điều 101',
+    title: 'Tội giết người, Cướp tài sản & Mức hình phạt tối đa đối với người dưới 18 tuổi (Điển hình: Vụ án Lê Văn Luyện)',
+    effectiveDate: '01/01/2018',
+    status: 'active',
+    keywords: ['lê văn luyện', 'giết người', 'cướp tài sản', 'dưới 18 tuổi', 'vị thành niên', 'tử hình', 'chung thân', '18 năm tù', 'tiệm vàng', 'án mạng', 'sát hại'],
+    summary: 'Tội giết người (Điều 123 BLHS 2015) có khung hình phạt từ 12–20 năm, tù chung thân hoặc tử hình. Tuy nhiên, với người dưới 18 tuổi phạm tội (như vụ án Lê Văn Luyện), pháp luật KHÔNG áp dụng tù chung thân hay tử hình — mức phạt tối đa là 18 năm tù.',
+    content: '1. Về tội danh & khung hình phạt thông thường (BLHS 2015, sửa đổi 2017):\n- Tội giết người (Điều 123): Phạt tù từ 12–20 năm, tù chung thân hoặc tử hình nếu thuộc các tình tiết định khung tăng nặng (giết 02 người trở lên, giết người dưới 16 tuổi, có tính chất côn đồ, để thực hiện hoặc che giấu tội phạm khác...).\n- Tội cướp tài sản (Điều 168): Dùng vũ lực hoặc đe dọa dùng vũ lực ngay tức khắc chiếm đoạt tài sản, khung cao nhất lên tới tù chung thân.\n\n2. Phân tích pháp lý vụ án Lê Văn Luyện:\n- Tại thời điểm gây án tại tiệm vàng Ngọc Bích (24/08/2011), Lê Văn Luyện chưa đủ 18 tuổi (17 tuổi 10 tháng 6 ngày).\n- Bị cáo bị xét xử theo Bộ luật Hình sự 1999 (sửa đổi 2009) về 3 tội: Giết người (Điều 93), Cướp tài sản (Điều 133) và Lạm dụng tín nhiệm chiếm đoạt tài sản (Điều 140) — tương ứng với Điều 123, Điều 168 và Điều 175 BLHS 2015 hiện hành.\n- Theo nguyên tắc nhân đạo đối với người chưa thành niên phạm tội (Điều 69 & Điều 74 BLHS 1999; nay là Điều 91 & Điều 101 BLHS 2015): KHÔNG áp dụng hình phạt tù chung thân hoặc tử hình đối với người dưới 18 tuổi phạm tội. Mức phạt tù có thời hạn cao nhất đối với người từ đủ 16 đến dưới 18 tuổi khi phạm nhiều tội (kể cả giết nhiều người) là KHÔNG QUÁ 18 NĂM TÙ.\n- Do đó, dù phạm nhiều tội đặc biệt nghiêm trọng, tổng hợp hình phạt của Lê Văn Luyện là 18 năm tù giam và bồi thường dân sự cho gia đình bị hại.',
+    actionSteps: [
+      'Phân biệt rõ độ tuổi chịu trách nhiệm hình sự tại thời điểm thực hiện hành vi phạm tội (từ đủ 14–dưới 16 tuổi, từ đủ 16–dưới 18 tuổi, và từ đủ 18 tuổi trở lên).',
+      'Đối chiếu thêm trách nhiệm bồi thường thiệt hại về tính mạng, sức khỏe, tài sản theo Bộ luật Dân sự 2015 (Điều 591).'
+    ]
+  },
   {
     id: 'HS-01',
     domain: 'hinhsu',
@@ -266,13 +277,12 @@ const DEFAULT_LEGAL_DOCS = [
     title: 'Tội lừa đảo chiếm đoạt tài sản (bao gồm lừa đảo qua mạng)',
     effectiveDate: '01/01/2018',
     status: 'active',
-    keywords: ['lừa đảo', 'chiếm đoạt', 'lừa đảo qua mạng', 'chuyển khoản nhầm', 'bị lừa', 'tố giác', 'hình sự', '2 triệu'],
-    summary: 'Dùng thủ đoạn gian dối chiếm đoạt tài sản từ 2.000.000 đồng trở lên (hoặc dưới 2 triệu nhưng đã bị xử phạt/có tiền án) bị truy cứu trách nhiệm hình sự, khung hình phạt lên tới tù chung thân.',
-    content: 'Điều 174 Bộ luật Hình sự 2015 quy định người nào bằng thủ đoạn gian dối chiếm đoạt tài sản của người khác trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng (hoặc dưới 2 triệu đồng trong các trường hợp tăng nặng như đã bị xử phạt hành chính, gây ảnh hưởng xấu an ninh trật tự...) thì bị phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm.\n- Chiếm đoạt từ 50 triệu đến dưới 200 triệu đồng: phạt tù từ 02 đến 07 năm.\n- Chiếm đoạt từ 200 triệu đến dưới 500 triệu đồng: phạt tù từ 07 đến 15 năm.\n- Chiếm đoạt từ 500 triệu đồng trở lên: phạt tù từ 12 đến 20 năm hoặc tù chung thân.',
+    keywords: ['lừa đảo', 'chiếm đoạt', 'lừa đảo qua mạng', 'chuyển khoản nhầm', 'bị lừa', 'tố giác', '2 triệu'],
+    summary: 'Dùng thủ đoạn gian dối chiếm đoạt tài sản từ 2.000.000 đồng trở lên bị truy cứu trách nhiệm hình sự, khung hình phạt lên tới tù chung thân.',
+    content: 'Điều 174 BLHS 2015: Chiếm đoạt từ 2 triệu đến dưới 50 triệu đồng phạt cải tạo không giam giữ đến 3 năm hoặc phạt tù 6 tháng–3 năm; từ 50–dưới 200 triệu: 2–7 năm; từ 200–dưới 500 triệu: 7–15 năm; từ 500 triệu trở lên: 12–20 năm hoặc tù chung thân.',
     actionSteps: [
-      'Chụp màn hình toàn bộ tin nhắn, số điện thoại, số tài khoản ngân hàng, sao kê giao dịch chuyển tiền ngay lập tức.',
-      'Liên hệ ngân hàng yêu cầu hỗ trợ tra soát giao dịch (nếu vừa chuyển).',
-      'Làm Đơn tố giác tội phạm nộp trực tiếp tại Cơ quan Cảnh sát điều tra Công an quận/huyện nơi cư trú hoặc nơi xảy ra hành vi.'
+      'Chụp màn hình toàn bộ tin nhắn, số tài khoản, sao kê giao dịch.',
+      'Trình báo và nộp Đơn tố giác tội phạm tại Cơ quan CSĐT Công an quận/huyện.'
     ]
   },
   {
@@ -285,12 +295,44 @@ const DEFAULT_LEGAL_DOCS = [
     effectiveDate: '01/01/2018',
     status: 'active',
     keywords: ['vu khống', 'làm nhục', 'bôi nhọ', 'mạng xã hội', 'facebook', 'xúc phạm danh dự', 'bịa đặt'],
-    summary: 'Hành vi xúc phạm nghiêm trọng nhân phẩm, danh dự hoặc bịa đặt thông tin sai sự thật trên mạng xã hội có thể bị phạt hành chính (10–20 triệu) hoặc truy cứu hình sự phạt tù đến 05–07 năm.',
-    content: '1. Xử phạt hành chính (Điều 101 Nghị định 15/2020/NĐ-CP): Cung cấp, chia sẻ thông tin giả mạo, sai sự thật, xuyên tạc, vu khống, xúc phạm uy tín cơ quan, danh dự cá nhân trên mạng xã hội bị phạt tiền từ 10–20 triệu đồng (tổ chức) hoặc 5–10 triệu đồng (cá nhân).\n2. Trách nhiệm hình sự:\n- Điều 155 (Tội làm nhục người khác): Xúc phạm nghiêm trọng nhân phẩm, danh dự; nếu sử dụng mạng máy tính, mạng viễn thông có thể bị phạt tù từ 03 tháng đến 02 năm.\n- Điều 156 (Tội vu khống): Bịa đặt hoặc loan truyền điều biết rõ là sai sự thật nhằm xúc phạm nghiêm trọng nhân phẩm, danh dự hoặc tố cáo sai sự thật; khung hình phạt từ phạt tiền đến phạt tù 07 năm.',
+    summary: 'Xúc phạm nghiêm trọng danh dự hoặc bịa đặt trên mạng xã hội có thể bị phạt hành chính (5–20 triệu) hoặc truy cứu hình sự phạt tù đến 05–07 năm.',
+    content: 'Phạt hành chính theo Điều 101 Nghị định 15/2020/NĐ-CP (5–10 triệu cá nhân, 10–20 triệu tổ chức). Nếu nghiêm trọng bị xử lý hình sự theo Điều 155 (Làm nhục người khác, đến 2 năm tù khi dùng mạng máy tính) hoặc Điều 156 (Vu khống, lên đến 7 năm tù).',
     actionSteps: [
-      'Lập Vi bằng tại Văn phòng Thừa phát lại để ghi nhận bài đăng, bình luận, đường link (URL) trước khi đối tượng xóa.',
-      'Gửi đơn tố giác tới Phòng An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (PA05) hoặc Công an địa phương.',
-      'Có thể đồng thời khởi kiện dân sự yêu cầu xin lỗi công khai và bồi thường thiệt hại danh dự (Điều 592 BLDS 2015).'
+      'Lập Vi bằng tại Thừa phát lại để lưu giữ chứng cứ bài đăng/bình luận.',
+      'Gửi đơn tố giác đến Công an hoặc khởi kiện dân sự đòi bồi thường danh dự (Điều 592 BLDS).'
+    ]
+  },
+  {
+    id: 'HS-03',
+    domain: 'hinhsu',
+    lawName: 'Bộ luật Hình sự 2015 (sửa đổi 2017)',
+    docNumber: '100/2015/QH13',
+    article: 'Điều 134',
+    title: 'Tội cố ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác',
+    effectiveDate: '01/01/2018',
+    status: 'active',
+    keywords: ['đánh nhau', 'gây thương tích', 'cố ý gây thương tích', 'hành hung', '11%', 'giám định thương tật', 'hung khí'],
+    summary: 'Gây thương tích từ 11% trở lên (hoặc dưới 11% nhưng dùng hung khí nguy hiểm, có tính chất côn đồ, với trẻ em/phụ nữ có thai...) bị truy cứu hình sự với mức phạt lên tới tù chung thân.',
+    content: 'Điều 134 BLHS 2015: Cố ý gây thương tích tỷ lệ tổn thương cơ thể từ 11% đến 30%, hoặc dưới 11% nhưng thuộc trường hợp dùng vũ khí/hung khí nguy hiểm, có tính chất côn đồ, phạm tội với người dưới 16 tuổi/phụ nữ đang có thai... thì bị phạt cải tạo không giam giữ đến 3 năm hoặc phạt tù từ 6 tháng đến 3 năm. Khung tăng nặng cao nhất (làm chết 2 người trở lên) đến 20 năm hoặc tù chung thân.',
+    actionSteps: [
+      'Đi cấp cứu, lưu giữ toàn bộ hồ sơ bệnh án và hóa đơn viện phí.',
+      'Trình báo Công an địa phương và yêu cầu trưng cầu giám định tỷ lệ tổn thương cơ thể.'
+    ]
+  },
+  {
+    id: 'HS-04',
+    domain: 'hinhsu',
+    lawName: 'Bộ luật Hình sự 2015 (sửa đổi 2017)',
+    docNumber: '100/2015/QH13',
+    article: 'Điều 173',
+    title: 'Tội trộm cắp tài sản',
+    effectiveDate: '01/01/2018',
+    status: 'active',
+    keywords: ['trộm cắp', 'ăn trộm', 'mất xe', 'lấy trộm', 'trộm tiền'],
+    summary: 'Trộm cắp tài sản trị giá từ 2.000.000 đồng trở lên (hoặc dưới 2 triệu nhưng đã bị xử phạt/có tiền án) bị truy cứu hình sự, mức phạt tối đa 20 năm tù.',
+    content: 'Điều 173 BLHS 2015: Trộm cắp tài sản từ 2 triệu đến dưới 50 triệu đồng phạt cải tạo không giam giữ đến 3 năm hoặc tù 6 tháng–3 năm; từ 50–dưới 200 triệu: 2–7 năm; từ 200–dưới 500 triệu: 7–15 năm; từ 500 triệu trở lên: 12–20 năm tù.',
+    actionSteps: [
+      'Giữ nguyên hiện trường, trích xuất camera an ninh và trình báo Công an phường/xã ngay lập tức.'
     ]
   },
 
@@ -300,16 +342,15 @@ const DEFAULT_LEGAL_DOCS = [
     domain: 'thue',
     lawName: 'Luật Thuế Thu nhập cá nhân & Nghị quyết 954/2020/UBTVQH14',
     docNumber: '954/2020/UBTVQH14',
-    article: 'Mức giảm trừ gia cảnh & Biểu thuế lũy tiến',
+    article: 'Giảm trừ gia cảnh & Biểu thuế lũy tiến',
     title: 'Cách tính thuế thu nhập cá nhân (TNCN) và giảm trừ người phụ thuộc',
     effectiveDate: '01/07/2020',
     status: 'active',
     keywords: ['thuế tncn', 'thuế thu nhập cá nhân', 'giảm trừ gia cảnh', 'người phụ thuộc', '11 triệu', '4.4 triệu', 'quyết toán thuế'],
-    summary: 'Mức giảm trừ bản thân là 11 triệu đồng/tháng và mỗi người phụ thuộc là 4,4 triệu đồng/tháng. Phần thu nhập tính thuế áp dụng biểu thuế lũy tiến từng phần 7 bậc (5% – 35%).',
-    content: 'Theo Nghị quyết 954/2020/UBTVQH14:\n- Mức giảm trừ đối với đối tượng nộp thuế: 11 triệu đồng/tháng (132 triệu đồng/năm).\n- Mức giảm trừ đối với mỗi người phụ thuộc: 4,4 triệu đồng/tháng.\n- Công thức: Thu nhập tính thuế = Thu nhập chịu thuế - Các khoản bảo hiểm bắt buộc (10,5%) - Giảm trừ gia cảnh.\n- Biểu thuế lũy tiến 7 bậc: Đến 5 triệu (5%); 5–10 triệu (10%); 10–18 triệu (15%); 18–32 triệu (20%); 32–52 triệu (25%); 52–80 triệu (30%); trên 80 triệu (35%).\n- Người có thu nhập từ 02 nơi trở lên hoặc có số thuế nộp thừa muốn hoàn thuế cần tự quyết toán thuế TNCN qua ứng dụng eTax Mobile chậm nhất ngày 30/04 hằng năm.',
+    summary: 'Giảm trừ bản thân 11 triệu đồng/tháng và mỗi người phụ thuộc 4,4 triệu đồng/tháng. Phần thu nhập tính thuế áp dụng biểu thuế lũy tiến 7 bậc (5% – 35%).',
+    content: 'Nghị quyết 954/2020/UBTVQH14: Giảm trừ bản thân 11 triệu/tháng, người phụ thuộc 4,4 triệu/tháng. Thu nhập tính thuế = Thu nhập chịu thuế - Bảo hiểm bắt buộc (10,5%) - Giảm trừ gia cảnh. Áp dụng biểu thuế 7 bậc từ 5% đến 35%.',
     actionSteps: [
-      'Đăng ký mã số thuế cho người phụ thuộc (con nhỏ, cha mẹ hết tuổi lao động không có thu nhập quá 1 triệu/tháng).',
-      'Cài đặt ứng dụng eTax Mobile của Tổng cục Thuế để tra cứu thu nhập và làm thủ tục hoàn thuế TNCN trực tuyến.'
+      'Đăng ký người phụ thuộc và dùng eTax Mobile để tra cứu/hoàn thuế TNCN trước 30/04 hằng năm.'
     ]
   },
   {
@@ -318,27 +359,26 @@ const DEFAULT_LEGAL_DOCS = [
     lawName: 'Luật Bảo hiểm xã hội 2024',
     docNumber: '41/2024/QH15',
     article: 'Điều 64 & Điều 70',
-    title: 'Điều kiện hưởng lương hưu (giảm còn 15 năm đóng) và rút BHXH một lần',
+    title: 'Điều kiện hưởng lương hưu (15 năm đóng) và rút BHXH một lần',
     effectiveDate: '01/07/2025',
     status: 'active',
     keywords: ['bhxh', 'bảo hiểm xã hội', 'rút bhxh 1 lần', 'lương hưu', '15 năm', 'thai sản', 'thất nghiệp'],
-    summary: 'Từ 01/07/2025 theo Luật BHXH 2024: chỉ cần đóng đủ 15 năm BHXH và đủ tuổi nghỉ hưu là được hưởng lương hưu; người tham gia trước 01/07/2025 sau 12 tháng nghỉ việc vẫn được xem xét rút BHXH một lần.',
-    content: 'Luật Bảo hiểm xã hội 2024 (hiệu lực từ 01/07/2025) có nhiều điểm mới quan trọng:\n1. Giảm thời gian đóng BHXH tối thiểu để hưởng lương hưu từ 20 năm xuống còn 15 năm (Điều 64).\n2. Về rút BHXH một lần (Điều 70):\n- Người lao động có thời gian đóng BHXH trước ngày 01/07/2025, sau 12 tháng không thuộc đối tượng tham gia BHXH bắt buộc, không tham gia BHXH tự nguyện và có thời gian đóng dưới 20 năm thì vẫn được rút BHXH một lần nếu có đề nghị.\n- Người bắt đầu tham gia BHXH từ ngày 01/07/2025 trở đi không được rút BHXH một lần, trừ các trường hợp đặc biệt (đủ tuổi nghỉ hưu nhưng chưa đủ 15 năm đóng, ra nước ngoài định cư, mắc bệnh hiểm nghèo...).',
+    summary: 'Từ 01/07/2025: đóng đủ 15 năm BHXH và đủ tuổi nghỉ hưu là được hưởng lương hưu; người tham gia trước 01/07/2025 sau 12 tháng nghỉ việc vẫn được xem xét rút BHXH một lần.',
+    content: 'Luật BHXH 2024 (từ 01/07/2025): Giảm điều kiện đóng BHXH tối thiểu hưởng lương hưu từ 20 năm xuống 15 năm (Điều 64). Người tham gia trước 01/07/2025 sau 12 tháng không đóng BHXH và đóng dưới 20 năm vẫn được rút 1 lần nếu đề nghị (Điều 70).',
     actionSteps: [
-      'Cài đặt ứng dụng VssID để kiểm tra chính xác quá trình đóng BHXH, BHYT, BHTN của bản thân.',
-      'Chốt sổ BHXH ngay khi nghỉ việc và nộp hồ sơ hưởng Trợ cấp thất nghiệp trong vòng 03 tháng kể từ ngày chấm dứt HĐLĐ.'
+      'Kiểm tra quá trình đóng BHXH trên ứng dụng VssID và chốt sổ kịp thời khi nghỉ việc.'
     ]
   }
 ];
 
 const DEFAULT_AGENT_CONFIG = {
-  agentName: 'LuậtSư AI Agent v2.4',
-  modelMode: 'builtin', // 'builtin' | 'gemini'
+  agentName: 'LuậtSư AI',
+  modelMode: 'ai_free', // 'ai_free' (ChatGPT-like LLM + RAG) | 'gemini' | 'builtin'
   geminiApiKey: '',
   geminiModel: 'gemini-2.5-flash',
   topK: 3,
   minScore: 0.15,
-  temperature: 0.2,
+  temperature: 0.3,
   strictCitationMode: true,
   tools: {
     search_legal_db: true,
@@ -347,7 +387,7 @@ const DEFAULT_AGENT_CONFIG = {
     guardrails_audit: true
   },
   systemPrompt:
-    'Bạn là LuậtSư AI Agent — Trợ lý tư vấn pháp luật Việt Nam sử dụng kiến trúc Multi-Agent + Hybrid RAG. Luôn phân loại lĩnh vực, truy xuất đúng điều khoản văn bản quy phạm pháp luật còn hiệu lực, trích dẫn rõ Số hiệu văn bản và Điều luật, trình bày trung lập và kèm khuyến cáo pháp lý chuẩn mực.'
+    'Bạn là LuậtSư AI — Trợ lý pháp luật Việt Nam thông minh, giao tiếp tự nhiên, sắc sảo và tận tâm giống ChatGPT. Khi người dùng hỏi bất kỳ tình huống, vụ án (như vụ án Lê Văn Luyện, tranh chấp đất đai, hình sự, dân sự, lao động, giao thông...) hay câu hỏi pháp lý nào: hãy trả lời trực tiếp, rõ ràng, đúng trọng tâm bằng tiếng Việt có cấu trúc Markdown đẹp (in đậm ý chính, gạch đầu dòng dễ đọc), nêu rõ Bộ luật/Nghị định/Điều khoản áp dụng, phân tích nguyên nhân & mức xử phạt/quyền lợi cụ thể, và gợi ý hướng xử lý thực tế. KHÔNG hiển thị log kỹ thuật hay luồng xử lý nội bộ cho người dùng.'
 };
 
 const DEFAULT_ADMIN_USERS = [
@@ -363,11 +403,11 @@ const DEFAULT_AUDIT_LOGS = [
     id: 'LOG-1001',
     timestamp: '2026-12-03 16:45',
     user: 'Trần Thị Mai Anh',
-    domain: 'laodong',
-    query: 'Công ty đơn phương chấm dứt hợp đồng lao động không báo trước thì tôi được bồi thường bao nhiêu?',
-    citations: ['Bộ luật Lao động 2019 — Điều 36 & Điều 41'],
-    confidence: 97,
-    latencyMs: 680,
+    domain: 'hinhsu',
+    query: 'Vụ án Lê Văn Luyện giết người sẽ bị xử phạt theo luật nào?',
+    citations: ['BLHS 1999 & BLHS 2015 — Điều 123, 168, 91, 101'],
+    confidence: 98,
+    latencyMs: 620,
     flagged: false,
     resolved: true
   },
@@ -400,34 +440,22 @@ const DEFAULT_AUDIT_LOGS = [
     id: 'LOG-1004',
     timestamp: '2026-12-03 14:18',
     user: 'Trần Thị Mai Anh',
-    domain: 'honnhan',
-    query: 'Vợ đang nuôi con nhỏ 8 tháng tuổi thì chồng có quyền nộp đơn ly hôn đơn phương không?',
-    citations: ['Luật Hôn nhân và Gia đình 2014 — Điều 51, 56 & Điều 59'],
-    confidence: 98,
+    domain: 'laodong',
+    query: 'Công ty đơn phương chấm dứt hợp đồng lao động không báo trước thì tôi được bồi thường bao nhiêu?',
+    citations: ['Bộ luật Lao động 2019 — Điều 36 & Điều 41'],
+    confidence: 97,
     latencyMs: 590,
-    flagged: false,
-    resolved: true
-  },
-  {
-    id: 'LOG-1005',
-    timestamp: '2026-12-03 13:05',
-    user: 'Lê Quốc Bảo',
-    domain: 'datdai',
-    query: 'Đất sử dụng ổn định trước năm 2014 không có giấy tờ có được cấp Sổ đỏ theo Luật Đất đai 2024 không?',
-    citations: ['Luật Đất đai 2024 — Điều 138'],
-    confidence: 95,
-    latencyMs: 720,
     flagged: false,
     resolved: true
   }
 ];
 
 const STORAGE_KEYS = {
-  DOCS: 'luatsu_agent_docs_v1',
-  CONFIG: 'luatsu_agent_config_v1',
-  LOGS: 'luatsu_agent_logs_v1',
-  USERS: 'luatsu_agent_users_v1',
-  CHATS: 'luatsu_agent_chats_v1'
+  DOCS: 'luatsu_agent_docs_v2',
+  CONFIG: 'luatsu_agent_config_v2',
+  LOGS: 'luatsu_agent_logs_v2',
+  USERS: 'luatsu_agent_users_v2',
+  CHATS: 'luatsu_agent_chats_v2'
 };
 
 const LegalStore = {
