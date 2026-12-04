@@ -20,7 +20,7 @@
       </a>
       <ul class="nav-links">
         <li><a href="#overview">Tổng Quan</a></li>
-        <li><a href="#presentation-deck">Slide Thuyết Trình</a></li>
+        <li><a href="#presentation-deck">Video 8 Phút</a></li>
         <li><a href="#domains">8 Lĩnh Vực Luật</a></li>
         <li><a href="#agent-arch">Kiến Trúc Agent</a></li>
         <li><a href="#benchmark-lab">Thực Nghiệm</a></li>
@@ -49,8 +49,8 @@
         <a href="#presentation-deck" class="guide-item">
           <span class="guide-num">01</span>
           <div>
-            <h4>Thuyết Trình 8 Chương</h4>
-            <p>Trình chiếu kịch bản dự án từ bài toán thực tiễn đến kiến trúc Multi-Agent</p>
+            <h4>Xem Video Thuyết Trình 8 Phút</h4>
+            <p>8 chương kể chuyện có giọng đọc tiếng Việt Neural &amp; đồng bộ mục lục</p>
           </div>
         </a>
         <a href="#domains" class="guide-item">
@@ -78,26 +78,20 @@
 
       <!-- Hero Actions -->
       <div class="hero-actions">
-        <a href="app.html" class="btn btn-primary">💬 Mở Giao Diện Người Dùng (Chatbot)</a>
+        <button class="btn btn-primary" onclick="playStoryVideo()">▶ Phát Video Thuyết Trình (8 Phút)</button>
+        <a href="app.html" class="btn btn-outline">💬 Mở Giao Diện Người Dùng (Chatbot)</a>
         <a href="admin.html" class="btn btn-gold">🛡️ Mở Giao Diện Quản Trị Viên (Admin)</a>
-        <a href="https://github.com/dlhchu98-sketch/pl" target="_blank" rel="noopener" class="btn btn-outline">💻 Kho Mã Nguồn GitHub (Link Dự Án Mới)</a>
+        <a href="video/thuyet_trinh_luatsu_agent.mp4" target="_blank" rel="noopener" class="btn btn-ghost">⬇ Mở / Tải Video (.mp4)</a>
       </div>
 
-      <!-- 2-Column Presentation Deck Theater + Live Companion -->
+      <!-- 2-Column Video Theater + Live Synchronized Companion -->
       <div class="theater-layout">
         <div class="theater-card">
-          <div class="slide-stage" id="slideStage">
-            <div>
-              <div class="slide-topbar">
-                <span class="slide-badge" id="slideBadge">SLIDE 1 / 8 • BÀI TOÁN THỰC TIỄN</span>
-                <button class="btn btn-ghost btn-sm" id="autoPlayBtn" onclick="toggleAutoPlay()">▶ Tự động trình chiếu</button>
-              </div>
-              <div class="slide-body">
-                <h2 id="slideTitle">Vì Sao Cần AI Agent Cho Tư Vấn Pháp Luật Việt Nam?</h2>
-                <p id="slideDesc">Người dân thường gặp khó khăn khi tra cứu hàng chục nghìn văn bản quy phạm pháp luật thay đổi liên tục. Chatbot LLM thông thường dễ "ảo giác" điều luật; AI Agent giải quyết triệt để bằng truy xuất Hybrid RAG và bước xác thực hiệu lực văn bản.</p>
-              </div>
-            </div>
-            <div class="slide-visual-grid" id="slideMetrics"></div>
+          <div style="position:relative; aspect-ratio:16/9; background:#050811; border-bottom:1px solid var(--border)">
+            <video id="storyVideo" controls preload="metadata" poster="video/poster.jpg" style="width:100%; height:100%; display:block; object-fit:contain; background:#050811">
+              <source src="video/thuyet_trinh_luatsu_agent.mp4" type="video/mp4" />
+              Trình duyệt của bạn không hỗ trợ phát video HTML5. <a href="video/thuyet_trinh_luatsu_agent.mp4">Tải video MP4 tại đây</a>.
+            </video>
           </div>
           <div class="chapter-bar" id="chapterBar"></div>
         </div>
@@ -106,10 +100,10 @@
           <div>
             <div class="live-indicator">
               <span class="live-dot"></span>
-              <span id="companionTag">ĐANG TRÌNH CHIẾU • CHƯƠNG 1 / 8</span>
+              <span id="companionTag">ĐANG XEM • CHƯƠNG 1 / 8</span>
             </div>
             <h3 id="companionTitle">Đặt Vấn Đề &amp; Mục Tiêu Dự Án</h3>
-            <p style="font-size:0.88rem; color:var(--muted)" id="companionSummary">Tóm tắt nội dung cốt lõi giúp người thuyết trình trình bày mạch lạc trước hội đồng.</p>
+            <p style="font-size:0.88rem; color:var(--muted)" id="companionSummary">Tóm tắt nội dung cốt lõi đồng bộ theo mốc thời gian video thuyết trình.</p>
 
             <div class="companion-box">
               <div class="box-label">🎯 Ý nghĩa thực tiễn &amp; Điểm nhấn thuyết trình</div>
@@ -408,8 +402,9 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div>© 2026 LuậtSư AI Agent — Trang Thuyết Trình Dự Án Chatbot Pháp Luật Sử Dụng AI Agent</div>
+      <div>© 2026 LuậtSư AI Agent — Trang Thuyết Trình Dự Án &amp; Video 8 Phút Chatbot Pháp Luật AI Agent</div>
       <div class="footer-links">
+        <a href="video/thuyet_trinh_luatsu_agent.mp4" target="_blank" rel="noopener">Link Video MP4 (8 Phút)</a>
         <a href="app.html">Cổng Người Dùng</a>
         <a href="admin.html">Cổng Quản Trị</a>
         <a href="https://github.com/dlhchu98-sketch/pl" target="_blank" rel="noopener">GitHub</a>
@@ -421,147 +416,81 @@
   <script src="js/legal-db.js"></script>
   <script src="js/agent-engine.js"></script>
   <script>
-    // 1. 8-CHAPTER PRESENTATION DECK DATA
+    // 1. 8-CHAPTER VIDEO PRESENTATION SYNC DATA (Exact timestamps from video_meta.json)
     const SLIDES = [
       {
-        short: '1. Đặt Vấn Đề',
-        badge: 'SLIDE 1 / 8 • BÀI TOÁN THỰC TIỄN',
-        title: 'Vì Sao Cần AI Agent Cho Tư Vấn Pháp Luật Việt Nam?',
-        desc: 'Hệ thống pháp luật Việt Nam có hàng chục nghìn văn bản liên tục sửa đổi (Luật Đất đai 2024, Nghị định 168/2024, Luật BHXH 2024). Chatbot truyền thống dễ trả lời sai điều khoản; AI Agent giải quyết bằng truy xuất Hybrid RAG và xác thực trích dẫn.',
-        metrics: [
-          { label: 'Lĩnh vực phủ sóng', val: '8 Bộ luật chính' },
-          { label: 'Kiến trúc lõi', val: 'Multi-Agent ReAct' },
-          { label: 'Tách biệt cổng', val: 'User & Admin' }
-        ],
+        short: '1. Đặt Vấn Đề (0:00)',
+        startSec: 0.0,
         compTitle: 'Đặt Vấn Đề & Mục Tiêu Dự Án',
-        compSummary: 'Trình bày nỗi đau thực tế khi tra cứu luật và lý do chọn AI Agent thay vì Chatbot hỏi-đáp thông thường.',
+        compSummary: 'Trình bày khó khăn khi tra cứu pháp luật Việt Nam hiện hành và lý do cần Multi-Agent + Hybrid RAG thay vì LLM đơn lẻ.',
         goal: 'Chứng minh tính cấp thiết của trợ lý pháp lý minh bạch, có căn cứ điều luật rõ ràng và dễ cập nhật.',
         tech: 'ReAct Agent Pattern, Hybrid RAG (BM25 + Semantic), Citation Verifier.'
       },
       {
-        short: '2. Kiến Trúc Tổng Thể',
-        badge: 'SLIDE 2 / 8 • KIẾN TRÚC HỆ THỐNG',
-        title: 'Luồng Xử Lý Multi-Agent End-to-End',
-        desc: 'Câu hỏi đi qua 4 tác tử phối hợp: Router Agent (phân loại lĩnh vực) → Legal Retriever (tìm điều khoản trong Kho Văn Bản) → Citation Verifier (kiểm tra hiệu lực) → Synthesis & Guardrails (tổng hợp tư vấn + ghi log).',
-        metrics: [
-          { label: 'Số bước suy luận', val: '6 bước minh bạch' },
-          { label: 'Tốc độ phản hồi', val: '< 0.7 giây' },
-          { label: 'Cơ chế kiểm soát', val: 'Strict Citation' }
-        ],
-        compTitle: 'Kiến Trúc Đa Tác Tử (Multi-Agent)',
-        compSummary: 'Giải thích cách phân vai giữa các Agent để mỗi bước đều có thể kiểm chứng và tối ưu độc lập.',
+        short: '2. Kiến Trúc Agent (1:07)',
+        startSec: 66.7,
+        compTitle: 'Kiến Trúc Đa Tác Tử (Multi-Agent 6 Bước)',
+        compSummary: 'Giải thích luồng xử lý End-to-End qua Router Agent, ReAct Orchestrator, Legal Retriever, Citation Verifier và Guardrails.',
         goal: 'Làm rõ sự khác biệt giữa gọi LLM đơn thuần và hệ thống AI Agent có gọi công cụ (Tool Calling).',
         tech: 'Router Agent, search_legal_db(), verify_citation_status(), action_planner().'
       },
       {
-        short: '3. Kho Văn Bản (RAG)',
-        badge: 'SLIDE 3 / 8 • CƠ SỞ TRI THỨC PHÁP LÝ',
-        title: 'Chuẩn Hóa Kho Văn Bản Pháp Luật Việt Nam',
-        desc: 'Mỗi điều luật được cấu trúc hóa gồm: Số hiệu văn bản, Tên bộ luật, Điều khoản, Ngày hiệu lực, Trạng thái, Từ khóa pháp lý và Hướng dẫn hành động thực tế để Agent truy xuất chính xác.',
-        metrics: [
-          { label: 'Văn bản mới nhất', val: '2024 – 2025' },
-          { label: 'Trường dữ liệu', val: '10 thuộc tính/điều' },
-          { label: 'Cập nhật nóng', val: 'CRUD từ Admin' }
-        ],
-        compTitle: 'Kho Tri Thức Pháp Lý Động',
-        compSummary: 'Cho thấy cách dữ liệu luật được tổ chức có cấu trúc và đồng bộ tức thời từ Cổng Quản Trị.',
-        goal: 'Nhấn mạnh ưu điểm: không cần train lại mô hình khi Nhà nước ban hành Nghị định mới.',
-        tech: 'Structured Legal JSON Store, LocalStorage Sync, Hybrid Scoring.'
+        short: '3. 8 Lĩnh Vực Luật (2:12)',
+        startSec: 131.8,
+        compTitle: 'Phủ Sóng 8 Lĩnh Vực Pháp Luật Thiết Yếu',
+        compSummary: 'Cập nhật đồng bộ Lao động 2019, Dân sự 2015, Đất đai 2024, Hôn nhân 2014, NĐ 168/2024, Doanh nghiệp, Hình sự và BHXH 2024.',
+        goal: 'Cho thấy hệ thống giải quyết trọn vẹn các tình huống thực tiễn và các vụ án điển hình tại Việt Nam.',
+        tech: 'Structured Legal JSON Knowledge Base, 10 thuộc tính chuẩn hóa/điều luật.'
       },
       {
-        short: '4. Giao Diện Người Dùng',
-        badge: 'SLIDE 4 / 8 • USER PORTAL (APP.HTML)',
-        title: 'Trải Nghiệm Hỏi Đáp Minh Bạch Cho Người Dùng',
-        desc: 'Cổng Người Dùng cung cấp khung chat trực quan, chọn lĩnh vực, xem trực tiếp tiến trình suy luận của AI Agent, bấm vào thẻ trích dẫn để đọc nguyên văn điều luật và đánh giá độ chính xác.',
-        metrics: [
-          { label: 'Tình huống mẫu', val: '6 kịch bản nhanh' },
-          { label: 'Trình xem luật', val: 'Side Drawer trực tiếp' },
-          { label: 'Phản hồi lỗi', val: 'Đồng bộ về Admin' }
-        ],
-        compTitle: 'Thiết Kế Cổng Người Dùng (app.html)',
-        compSummary: 'Giới thiệu giao diện chính dành cho công dân tra cứu pháp luật nhanh chóng, dễ hiểu.',
-        goal: 'Demo trực tiếp trên màn hình việc Agent phân tích câu hỏi và mở nguyên văn điều khoản.',
-        tech: 'Interactive ReAct Trace Accordion, Clickable Citations, Chat History Persistence.'
+        short: '4. Hybrid RAG (3:22)',
+        startSec: 202.5,
+        compTitle: 'Thuật Toán Hybrid RAG & Chống Ảo Giác',
+        compSummary: 'Kết hợp BM25 khớp số điều/nghị định chính xác với độ tương đồng ngữ nghĩa và DomainBoost từ Router Agent.',
+        goal: 'Nhấn mạnh ưu điểm cập nhật nóng văn bản mới không cần huấn luyện lại mô hình AI.',
+        tech: 'Hybrid Retrieval Score = α·BM25 + (1-α)·Cosine + β·DomainBoost.'
       },
       {
-        short: '5. Giao Diện Quản Trị',
-        badge: 'SLIDE 5 / 8 • ADMIN PORTAL (ADMIN.HTML)',
-        title: 'Toàn Quyền Kiểm Soát Dành Cho Quản Trị Viên',
-        desc: 'Cổng Quản Trị tách biệt hoàn toàn với đăng nhập bảo vệ: theo dõi KPI thời gian thực, thêm/sửa/xóa văn bản luật, tinh chỉnh System Prompt/Top-K/Tools của Agent và duyệt các câu trả lời bị người dùng gắn cờ.',
-        metrics: [
-          { label: 'Phân hệ quản trị', val: '5 Module đầy đủ' },
-          { label: 'Đồng bộ dữ liệu', val: 'Real-time Store' },
-          { label: 'Kiểm duyệt', val: 'Human-in-the-loop' }
-        ],
-        compTitle: 'Thiết Kế Cổng Quản Trị Viên (admin.html)',
-        compSummary: 'Chứng minh tính sẵn sàng vận hành thực tế với cơ chế Human-in-the-loop (Luật sư kiểm duyệt).',
-        goal: 'Demo thêm một điều luật mới trong Admin và hỏi ngay bên User Portal để hội đồng thấy sự đồng bộ.',
-        tech: 'RBAC Admin Dashboard, Live CRUD Knowledge Base, Agent Config Panel, CSV Audit Export.'
+        short: '5. Cổng Người Dùng (4:19)',
+        startSec: 258.9,
+        compTitle: 'Cổng Người Dùng (app.html — Trải Nghiệm ChatGPT)',
+        compSummary: 'Giao diện hỏi đáp tối giản giống ChatGPT: trả lời tự nhiên mọi vụ án/tình huống pháp lý, kèm thẻ mở nguyên văn điều luật.',
+        goal: 'Demo trực tiếp trên màn hình việc hỏi vụ án Lê Văn Luyện hoặc tình huống đời sống với câu trả lời mượt mà, sạch đẹp.',
+        tech: 'Live AI LLM + Legal RAG Context, Streaming Markdown UI, Citation Modal.'
       },
       {
-        short: '6. Chế Độ Hybrid & Gemini',
-        badge: 'SLIDE 6 / 8 • LINH HOẠT TRIỂN KHAI',
-        title: 'Chạy Độc Lập Trên GitHub Pages & Tùy Chọn Gemini API',
-        desc: 'Hệ thống chạy ổn định 100% ở chế độ Built-in Legal RAG Agent mà không cần backend phức tạp, đồng thời cho phép Quản trị viên nhập Gemini API Key để kích hoạt tổng hợp ngôn ngữ tự nhiên nâng cao.',
-        metrics: [
-          { label: 'Triển khai', val: 'GitHub Pages Static' },
-          { label: 'Chế độ Offline/Demo', val: '100% Sẵn sàng' },
-          { label: 'Mở rộng LLM', val: 'Gemini 2.5 Flash' }
-        ],
-        compTitle: 'Kiến Trúc Triển Khai Linh Hoạt',
-        compSummary: 'Đảm bảo bài thuyết trình không bao giờ bị gián đoạn vì lỗi mạng hay hết quota API.',
-        goal: 'Thể hiện tư duy kỹ thuật thực tế: luôn có chế độ Fallback an toàn khi gọi LLM bên ngoài.',
-        tech: 'Client-side RAG Engine, Fetch Gemini REST API, Graceful Fallback.'
+        short: '6. Cổng Quản Trị (5:21)',
+        startSec: 321.5,
+        compTitle: 'Cổng Quản Trị Viên (admin.html — 5 Phân Hệ)',
+        compSummary: 'Quản lý Kho Văn Bản Luật (CRUD), Dashboard KPI, Cấu hình AI Agent/Gemini API, Nhật ký Audit Logs và Phân quyền RBAC.',
+        goal: 'Chứng minh cơ chế Human-in-the-loop (Luật sư kiểm duyệt) và đồng bộ thời gian thực giữa Admin và User.',
+        tech: 'RBAC Admin Dashboard, Live CRUD Knowledge Base, Agent Config Panel, CSV Export.'
       },
       {
-        short: '7. Đánh Giá Thực Nghiệm',
-        badge: 'SLIDE 7 / 8 • KẾT QUẢ KIỂM THỬ',
-        title: 'Độ Chính Xác Trích Dẫn Đạt 98.4% Trên Bộ Kiểm Thử',
-        desc: 'Kiểm thử trên các tình huống pháp lý phổ biến tại Việt Nam cho thấy AI Agent định tuyến đúng lĩnh vực, trích dẫn đúng số hiệu văn bản và đưa ra các bước xử lý thực tiễn rõ ràng.',
-        metrics: [
-          { label: 'Đúng điều luật', val: '98.4%' },
-          { label: 'Tỷ lệ ảo giác', val: '0.8%' },
-          { label: 'Xuất báo cáo', val: 'CSV Tự động' }
-        ],
-        compTitle: 'Kết Quả Đánh Giá & Đo Lường',
-        compSummary: 'Cung cấp số liệu định lượng thuyết phục cho phần đánh giá chất lượng hệ thống.',
-        goal: 'Khẳng định giá trị cốt lõi: AI hỗ trợ tra cứu nhanh nhưng luôn kèm khuyến cáo pháp lý chuẩn mực.',
-        tech: 'Grounding Verification Metrics, Confusion Matrix, Audit Analytics.'
+        short: '7. Kiểm Thử (6:28)',
+        startSec: 388.3,
+        compTitle: 'Kết Quả Kiểm Thử & Triển Khai GitHub Pages',
+        compSummary: 'Độ chính xác trích dẫn đạt 98.4%, tỷ lệ ảo giác chỉ 0.8%, vận hành linh hoạt cả trực tuyến lẫn ngoại tuyến.',
+        goal: 'Khẳng định độ ổn định cao khi trình diễn thực tế và khả năng triển khai nhanh không cần hạ tầng phức tạp.',
+        tech: 'Grounding Metrics, Static GitHub Pages Hosting, Live LLM + Offline RAG Fallback.'
       },
       {
-        short: '8. Kết Luận & Demo',
-        badge: 'SLIDE 8 / 8 • TỔNG KẾT & TRẢI NGHIỆM',
-        title: 'Sẵn Sàng Demo Trực Tiếp 2 Giao Diện Chính',
-        desc: 'Dự án hoàn thiện trọn vẹn từ trang thuyết trình chuyên nghiệp đến hệ thống vận hành chia 2 vai trò Người dùng và Quản trị viên, sẵn sàng triển khai trên đường dẫn GitHub Pages độc lập.',
-        metrics: [
-          { label: 'Trang thuyết trình', val: 'index.html' },
-          { label: 'Cổng Người dùng', val: 'app.html' },
-          { label: 'Cổng Quản trị', val: 'admin.html' }
-        ],
-        compTitle: 'Chuyển Sang Phần Demo Trực Tiếp',
-        compSummary: 'Kết thúc phần slide và bấm nút chuyển trực tiếp sang Giao diện Người dùng & Quản trị viên.',
-        goal: 'Mời hội đồng đặt một câu hỏi pháp lý bất kỳ để kiểm chứng trực tiếp trên hệ thống.',
-        tech: 'Full-cycle Demo: Presentation → User Chat → Admin Audit & Knowledge Update.'
+        short: '8. Kết Luận (7:22)',
+        startSec: 442.0,
+        compTitle: 'Tổng Kết Dự Án & Chuyển Sang Demo Trực Tiếp',
+        compSummary: 'Khép lại video thuyết trình, định hướng mở rộng OCR đọc hợp đồng PDF và mời hội đồng trải nghiệm 2 cổng chính.',
+        goal: 'Mời hội đồng đặt câu hỏi pháp lý bất kỳ trên app.html và kiểm tra log cập nhật tức thì trên admin.html.',
+        tech: 'Full-cycle Demo: Presentation Video → User Chat → Admin Audit & Knowledge Update.'
       }
     ];
 
     let currentSlide = 0;
-    let autoPlayTimer = null;
+    const storyVideo = document.getElementById('storyVideo');
 
-    function renderSlide(idx) {
+    function updateCompanionUI(idx) {
       currentSlide = (idx + SLIDES.length) % SLIDES.length;
       const s = SLIDES[currentSlide];
-      document.getElementById('slideBadge').textContent = s.badge;
-      document.getElementById('slideTitle').textContent = s.title;
-      document.getElementById('slideDesc').textContent = s.desc;
-      document.getElementById('slideMetrics').innerHTML = s.metrics.map(m => `
-        <div class="slide-metric-box">
-          <div class="m-label">${m.label}</div>
-          <div class="m-val">${m.val}</div>
-        </div>
-      `).join('');
-
-      document.getElementById('companionTag').textContent = `ĐANG TRÌNH CHIẾU • CHƯƠNG ${currentSlide + 1} / ${SLIDES.length}`;
+      document.getElementById('companionTag').textContent = `ĐANG XEM • CHƯƠNG ${currentSlide + 1} / ${SLIDES.length}`;
       document.getElementById('companionTitle').textContent = s.compTitle;
       document.getElementById('companionSummary').textContent = s.compSummary;
       document.getElementById('companionGoal').textContent = s.goal;
@@ -572,26 +501,43 @@
       });
     }
 
-    function stepSlide(delta) {
-      renderSlide(currentSlide + delta);
-    }
-
-    function toggleAutoPlay() {
-      const btn = document.getElementById('autoPlayBtn');
-      if (autoPlayTimer) {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = null;
-        btn.textContent = '▶ Tự động trình chiếu';
-      } else {
-        autoPlayTimer = setInterval(() => stepSlide(1), 5000);
-        btn.textContent = '⏸ Dừng trình chiếu';
+    function jumpToChapter(idx, autoPlay = true) {
+      const target = (idx + SLIDES.length) % SLIDES.length;
+      updateCompanionUI(target);
+      if (storyVideo) {
+        storyVideo.currentTime = SLIDES[target].startSec;
+        if (autoPlay) storyVideo.play().catch(() => {});
       }
     }
 
+    function stepSlide(delta) {
+      jumpToChapter(currentSlide + delta, true);
+    }
+
+    function playStoryVideo() {
+      if (storyVideo) {
+        storyVideo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        storyVideo.play().catch(() => {});
+      }
+    }
+
+    if (storyVideo) {
+      storyVideo.addEventListener('timeupdate', () => {
+        const t = storyVideo.currentTime;
+        let activeIdx = 0;
+        for (let i = 0; i < SLIDES.length; i++) {
+          if (t >= SLIDES[i].startSec - 0.3) activeIdx = i;
+        }
+        if (activeIdx !== currentSlide) {
+          updateCompanionUI(activeIdx);
+        }
+      });
+    }
+
     document.getElementById('chapterBar').innerHTML = SLIDES.map((s, i) =>
-      `<button class="chapter-btn ${i === 0 ? 'active' : ''}" onclick="renderSlide(${i})">${s.short}</button>`
+      `<button class="chapter-btn ${i === 0 ? 'active' : ''}" onclick="jumpToChapter(${i}, true)">${s.short}</button>`
     ).join('');
-    renderSlide(0);
+    updateCompanionUI(0);
 
     // 2. 8 INTERACTIVE LEGAL DOMAINS
     const DOMAIN_SHOWCASE = [
